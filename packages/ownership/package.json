@@ -21,7 +21,7 @@
     "validate": "lr validate"
   },
   "peerDependencies": {
-    "@lanterna-rubra/sdk": "^0.4.0"
+    "@lanterna-rubra/sdk": ">=0.4.0 <0.6.0"
   },
   "devDependencies": {
     "@lanterna-rubra/sdk": "^0.4.0",

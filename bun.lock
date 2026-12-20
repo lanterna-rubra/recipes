@@ -18,7 +18,7 @@
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": "^0.4.0",
+        "@lanterna-rubra/sdk": ">=0.4.0 <0.6.0",
       },
     },
     "packages/docs": {
@@ -29,7 +29,7 @@
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": "^0.4.0",
+        "@lanterna-rubra/sdk": ">=0.4.0 <0.6.0",
       },
     },
     "packages/monorepo": {
@@ -40,7 +40,7 @@
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": "^0.4.0",
+        "@lanterna-rubra/sdk": ">=0.4.0 <0.6.0",
       },
     },
     "packages/ownership": {
@@ -51,7 +51,7 @@
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": "^0.4.0",
+        "@lanterna-rubra/sdk": ">=0.4.0 <0.6.0",
       },
     },
     "packages/settings": {
@@ -62,7 +62,7 @@
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": "^0.4.0",
+        "@lanterna-rubra/sdk": ">=0.4.0 <0.6.0",
       },
     },
   },

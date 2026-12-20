@@ -17,8 +17,12 @@ the engine lacks → `github-actions`, where the standards matter most → `node
 - [x] **Release 0.4.0 of the tools.** `@lanterna-rubra/cli` 0.4.0 is a dev dependency here, and
       `bun run library` uses it. Its `lr validate` fails on a package without `templates/`,
       which is why `packages/monorepo/templates/` holds a `.gitkeep`.
-- [x] **The SDK range.** Packages here ask for `@lanterna-rubra/sdk` `^0.4.0`: the first
-      version whose `lr` knows a package of recipes, so nothing older could have used them.
+- [x] **The SDK range.** Packages here ask for `@lanterna-rubra/sdk` `>=0.4.0 <0.6.0`. 0.4 is
+      the first version whose `lr` knows a package of recipes, so nothing older could have used
+      them. The engine refuses a package whose range leaves its own version out, and for a
+      version before 1.0 `^0.4.0` stops at 0.5: the upper end is moved, by a patch release of
+      every package, before each minor version of the tools is released. The tools the library
+      is checked with are still 0.4, the newest on the registry.
 - [ ] **The standard catalog.** The product ships fourteen recipes of its own, and each now
       has its counterpart here: three in `docs`, three in `ownership`, five in `settings`,
       three in `contents`. To decide: take them out of the product, so that it is the engine
