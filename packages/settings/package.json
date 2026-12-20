@@ -1,6 +1,6 @@
 {
   "name": "@lanterna-rubra/recipes-settings",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lanterna Rubra recipes about how a repository is configured on its platform",
   "license": "MIT",
   "repository": {

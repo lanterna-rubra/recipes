@@ -1,6 +1,6 @@
 {
   "name": "@lanterna-rubra/recipes-contents",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lanterna Rubra recipes about what a repository should and should not hold",
   "license": "MIT",
   "repository": {
