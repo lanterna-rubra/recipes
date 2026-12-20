@@ -2,5 +2,6 @@
 printWidth = 140
 sortImports = true
 # TypeScript and JSON are formatted. Templates and YAML are left as written: their whitespace
-# is content. Fixtures are test data.
-ignorePatterns = ["**/fixtures/**", "**/*.md", "**/*.hbs", "**/*.yml", "**/*.yaml", "**/*.toml"]
+# is content. Fixtures are test data. The manifest of versions is written by release-please,
+# in its own way.
+ignorePatterns = ["**/fixtures/**", "**/*.md", "**/*.hbs", "**/*.yml", "**/*.yaml", "**/*.toml", ".release-please-manifest.json"]
