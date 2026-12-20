@@ -60,3 +60,10 @@ Checked by a reviewer:
 
 A change that can turn a passing repository into a failing one is a major version of the
 recipe, and of its package.
+
+A recipe's version is written in the recipe. A package's version is not written by hand: it
+follows from the commits that change the package, so a commit message says what kind of
+change it is, in the form of [Conventional Commits](https://www.conventionalcommits.org) —
+`feat(docs): a recipe for the support file`, `fix(monorepo): read Yarn's workspaces object`.
+`feat` and `fix` are released; `feat!`, or a `BREAKING CHANGE:` footer, is the major version
+above. A pull request is merged as one commit, so its title is that message.

@@ -43,12 +43,41 @@ bun run check
 `lr validate`, the library's rules and the recipes' tests. Inside a package, `lr` works as it
 does in a control repo: `lr recipe new <id>`, `lr test`, `lr validate`, `lr run --repo <path>`.
 
-`lr` knows a package of recipes from version 0.4.0. Until that is released, `bun run check`
-uses the `lr` of a checkout of `lanterna-rubra` next to this repository.
+`bun install` brings `lr` with it. To check against a checkout of `lanterna-rubra` instead:
+`LR="bun ../lanterna-rubra/packages/cli/src/bin.ts" bun run check`.
+
+## Releases
+
+Each package has a version of its own, and is released by itself. Nobody writes a version or
+a changelog by hand: [release-please](https://github.com/googleapis/release-please) reads the
+commits on `main`, which follow [Conventional Commits](https://www.conventionalcommits.org),
+and keeps one pull request open that holds the next version of every package that changed
+and its changelog. Merging that pull request is the release:
+
+1. a tag and a GitHub release for each package in it — `recipes-docs-v0.2.0`;
+2. its tarball, packed by Bun and staged on npm. Nothing is public until an owner of the
+   package approves it there: `npm stage list`, then `npm stage approve <stage-id>`.
+
+A commit counts for the packages whose files it changes. `fix:` is a patch and `feat:` a minor
+version; a commit marked as breaking — `feat!:`, or a `BREAKING CHANGE:` footer — is a major
+version, and a minor one while the package is below 1.0.0. Other types release nothing.
+
+No token is kept anywhere: npm trusts the workflow `release.yml` of this repository, which
+each package is told once on npmjs.com (*Settings → Trusted publisher*). **A new package** is
+two more steps: its path in `release-please-config.json`, and that setting on npm.
+
+The workflow can also be run by hand, and then stages every package whose version is not on
+the registry — for a release whose packages did not get there. From a machine:
+`bun run publish:npm --dry-run` packs and says what would be published.
 
 ## Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md) says what belongs here and what a recipe is reviewed against.
+
+## Security
+
+A vulnerability is reported privately: [SECURITY.md](SECURITY.md) says how, and what counts as
+one in a library of recipes.
 
 ## License
 

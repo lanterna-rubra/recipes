@@ -13,8 +13,8 @@
  *
  *   bun run library
  *
- * `lr` is the command in $LR, else the one that is installed, else the one in a checkout of
- * lanterna-rubra next to this repository.
+ * `lr` is the one this repository installs (`@lanterna-rubra/cli`), or the command in $LR —
+ * `LR="bun ../lanterna-rubra/packages/cli/src/bin.ts"` to check against a checkout.
  */
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -33,9 +33,7 @@ function lrCommand(): string[] {
   if (process.env.LR) return process.env.LR.split(" ");
   const installed = Bun.which("lr", { PATH: `${join(root, "node_modules/.bin")}:${process.env.PATH ?? ""}` });
   if (installed) return [installed];
-  const checkout = join(root, "../lanterna-rubra/packages/cli/src/bin.ts");
-  if (existsSync(checkout)) return [process.execPath, checkout];
-  throw new Error("lr was not found: install it, set LR to its command, or check out lanterna-rubra next to this repository");
+  throw new Error("lr was not found: run `bun install`, or set LR to its command");
 }
 
 const lr = lrCommand();
@@ -85,7 +83,9 @@ for (const subject of subjects) {
   }
 
   const templatesDir = join(dir, "templates");
-  for (const template of existsSync(templatesDir) ? readdirSync(templatesDir).sort() : []) {
+  // As the engine lists them: every file under templates/, but for those whose name begins with a dot.
+  const templates = existsSync(templatesDir) ? [...new Bun.Glob("**/*").scanSync({ cwd: templatesDir, onlyFiles: true })].sort() : [];
+  for (const template of templates) {
     claim("templates", template, subject);
     if (!template.startsWith(`${subject}-`)) fail(`template ${template}: its name must begin with ${subject}-`);
   }

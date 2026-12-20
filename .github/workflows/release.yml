@@ -1,0 +1,67 @@
+name: Release
+
+# Every push to main brings the release pull request up to date: the next version of each
+# package that changed, and its changelog, from the commits since its last release. Merging
+# that pull request is the release: a tag and a GitHub release for each package in it, and
+# its tarball staged on npm.
+#
+# Run by hand, it stages every package whose version is not on the registry: for a release
+# whose packages did not reach npm, or were rejected there.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time, and never cut short: a release that is half made is worse than one that waits.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Release pull request
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      releases_created: ${{ steps.release.outputs.releases_created }}
+      paths_released: ${{ steps.release.outputs.paths_released }}
+    steps:
+      # Reads release-please-config.json and .release-please-manifest.json.
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        id: release
+
+  # The packages, to the npm registry. There is no token: npm trusts this workflow file in
+  # this repository ("trusted publishing"), which each package is told once on npmjs.com.
+  # They are staged, not published: nothing is public until an owner approves each of them
+  # with a second factor. Versions that are already public are skipped.
+  npm:
+    name: npm packages
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.5.0"
+      # Trusted publishing needs Node 22.14 and npm 11.5.1, or later.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: npm --version
+      - run: bun scripts/publish.ts --stage
+        env:
+          # The packages of this release. Empty when run by hand: every package then.
+          RELEASED_PATHS: ${{ github.event_name == 'push' && needs.release-please.outputs.paths_released || '' }}

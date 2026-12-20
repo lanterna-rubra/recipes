@@ -14,19 +14,27 @@ the engine lacks → `github-actions`, where the standards matter most → `node
 
 ## 1. The frame, before a first release
 
-- [ ] **Release 0.4.0 of the tools.** `lr` on npm is 0.3.0 and does not know a package of
-      recipes. Until then `bun run library` falls back to a checkout of `lanterna-rubra` next
-      to this repository, and this repository cannot have CI. After it: `@lanterna-rubra/cli`
-      as a dev dependency here, and the fallback removed from `scripts/check-library.ts`.
-- [ ] **The SDK range.** Packages here ask for `@lanterna-rubra/sdk` `^0.3.0`, which is what
-      `lr init --package` writes and which does not admit 0.4.0. Decide the range a package
-      states (and see "A package and the engine it was written for" in the main roadmap).
+- [x] **Release 0.4.0 of the tools.** `@lanterna-rubra/cli` 0.4.0 is a dev dependency here, and
+      `bun run library` uses it. Its `lr validate` fails on a package without `templates/`,
+      which is why `packages/monorepo/templates/` holds a `.gitkeep`.
+- [x] **The SDK range.** Packages here ask for `@lanterna-rubra/sdk` `^0.4.0`: the first
+      version whose `lr` knows a package of recipes, so nothing older could have used them.
+- [ ] **The standard catalog.** The product ships fourteen recipes of its own, and three of
+      them say what `docs` says. To decide: move those three here, or the whole catalog, so
+      that the product is the engine and every standard is a package. Not before this library
+      is published and installed from the registry end to end: the product's first run, its
+      tests and its guides stand on those recipes today.
 - [ ] **The repository on GitHub**: `lanterna-rubra/recipes`, public. First commit, first push.
-- [ ] **CI**: `bun run check` on Linux, on every pull request and on `main`.
-- [ ] **Publishing.** Each package under `@lanterna-rubra/`, from CI, with npm's trusted
-      publishing — which is granted per package, so every new package is a step on npm.
-      Decide: one version for the whole library, or a version per package (and then the tag:
-      `recipes-docs@1.2.0`?).
+- [x] **CI**: `bun run check` on Linux, on every pull request and on `main`.
+- [x] **Publishing.** A version per package, kept by release-please from the commits; a tag
+      per release, `recipes-docs-v1.2.0`; the tarball staged on npm by trusted publishing,
+      which is granted per package — so every new package is a step on npm.
+- [ ] **The first release**, and after it: the release pull request is opened with the
+      workflow's own token, and GitHub starts no workflow for what that token does — so CI
+      does not run on it. If `main` comes to require CI, release-please needs a token of an
+      App or of a person.
+- [ ] **Pinned actions kept current**: the workflows name actions by commit, and nothing
+      moves them yet. Dependabot for `github-actions`, as in the main repository.
 - [ ] **Versions.** A scaffolded recipe starts at `0.1.0`; the standard catalog starts at
       `1.0.0`. Decide what a recipe here starts at, and how a recipe's major version moves
       its package's.
@@ -132,13 +140,30 @@ statistics cannot say.
 | Id | What must be true | Kind | Fix |
 |---|---|---|---|
 | `docs-changelog-exists` ✔ | There is a `CHANGELOG.md` | yaml | yes |
-| `docs-contributing-exists` | There is a contributing guide (root, `docs/` or `.github/`) | yaml | |
-| `docs-code-of-conduct-exists` | There is a code of conduct | yaml | |
+| `docs-readme-exists` ✔ | There is a README (root, `.github/` or `docs/`) | yaml | yes |
+| `docs-license-exists` ✔ | There is a license file at the root | ts | yes: the license a policy names |
+| `docs-contributing-exists` ✔ | There is a contributing guide (root, `.github/` or `docs/`) | yaml | yes |
+| `docs-code-of-conduct-exists` ✔ | There is a code of conduct | yaml | yes: the Contributor Covenant |
+| `docs-security-policy-exists` ✔ | There is a security policy | yaml | yes |
+| `docs-pull-request-template-exists` ✔ | Pull requests start from a template | yaml | yes |
+| `docs-issue-templates-exist` ✔ | Issues start from templates or forms | ts | yes |
+| `docs-license-matches-manifest` | The license of the file is the one the manifest states (`package.json`, `Cargo.toml`, `pyproject.toml`) | ts | |
+| `docs-license-is-allowed` | The license is one of those a policy allows | ts | |
 | `docs-readme-not-a-stub` | The README is more than a title: a description and how to use or run it | ts | |
 | `docs-readme-links-resolve` | Relative links and images in the README point at files that exist | ts | |
-| `docs-pull-request-template-exists` | Pull requests start from a template | yaml | yes |
-| `docs-issue-templates-exist` | Issues start from templates or forms | yaml | |
 | `docs-changelog-keeps-a-format` | The changelog has dated, versioned sections | ts | |
+| `docs-support-exists`, `docs-governance-exists`, `docs-funding-exists` | The community health files that are not on GitHub's checklist | yaml | |
+
+- [x] One recipe for each file of GitHub's community standards, each with a fix that adds a
+      starting point from a template.
+- [ ] The files of an organization's `.github` repository, which GitHub shows for a repository
+      that has none of its own: the recipes do not see them. Needs a way for a recipe to read
+      another repository, or a parameter that names what the organization provides.
+- [ ] Three of them — README, license, security policy — are also in the product's standard
+      catalog. Decide where they live; see the note on the standard catalog in §1.
+- [ ] Names in mixed case: the declarative checks list the usual three spellings. GitHub
+      ignores case altogether, and a glob cannot.
+- [ ] `docs-changelog-exists` is still the scaffold's wording.
 
 ### `monorepo` — repositories that hold several packages
 
