@@ -9,15 +9,22 @@ The library is a set of packages, one per subject — a language, a build tool, 
 organization installs the packages it wants in its control repo, names them, and applies their
 recipes by policy. Nothing of a package applies until a policy says so.
 
-> **Status: a skeleton.** Nothing here is published yet. What is planned, and what stands
-> before a first release, is in [TODO.md](TODO.md).
+> **Status: early.** The first packages are on npm at `0.1.0`. What is planned is in
+> [TODO.md](TODO.md).
 
 ## Packages
 
 | Package | Subject | Recipes |
 |---|---|---|
-| [`@lanterna-rubra/recipes-docs`](packages/docs) | The documents a repository keeps for the people who use it and contribute to it | 1 |
+| [`@lanterna-rubra/recipes-contents`](packages/contents) | What a repository should and should not hold | 3 |
+| [`@lanterna-rubra/recipes-docs`](packages/docs) | The documents a repository keeps for the people who use it and contribute to it | 8 |
 | [`@lanterna-rubra/recipes-monorepo`](packages/monorepo) | Repositories that hold several packages | 1 |
+| [`@lanterna-rubra/recipes-ownership`](packages/ownership) | Who owns the code of a repository | 3 |
+| [`@lanterna-rubra/recipes-settings`](packages/settings) | How a repository is configured on its platform | 5 |
+
+Every recipe of the product's own standard catalog has its counterpart here, most of them
+wider. A recipe names a provider in its id only when it is about that provider alone; none of
+these is.
 
 ## Layout
 

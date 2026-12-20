@@ -19,11 +19,17 @@ the engine lacks → `github-actions`, where the standards matter most → `node
       which is why `packages/monorepo/templates/` holds a `.gitkeep`.
 - [x] **The SDK range.** Packages here ask for `@lanterna-rubra/sdk` `^0.4.0`: the first
       version whose `lr` knows a package of recipes, so nothing older could have used them.
-- [ ] **The standard catalog.** The product ships fourteen recipes of its own, and three of
-      them say what `docs` says. To decide: move those three here, or the whole catalog, so
-      that the product is the engine and every standard is a package. Not before this library
-      is published and installed from the registry end to end: the product's first run, its
-      tests and its guides stand on those recipes today.
+- [ ] **The standard catalog.** The product ships fourteen recipes of its own, and each now
+      has its counterpart here: three in `docs`, three in `ownership`, five in `settings`,
+      three in `contents`. To decide: take them out of the product, so that it is the engine
+      and every standard is a package. Not before this library is installed from the registry
+      end to end: the product's first run, its tests and its guides stand on those recipes
+      today. Until then a repository gets one set or the other, by policy.
+- [ ] **Recipes and providers.** A recipe that is about one provider alone names it in its id
+      (`github-…`) and declares `providers`; none is yet. A recipe that is about every
+      provider carries a `TODO(providers)` in its code where another provider will need
+      something — places of a file, a syntax, a field of the settings snapshot. When the
+      engine learns a provider, `grep -rn "TODO(providers)" packages` is the list of work.
 - [ ] **The repository on GitHub**: `lanterna-rubra/recipes`, public. First commit, first push.
 - [x] **CI**: `bun run check` on Linux, on every pull request and on `main`.
 - [x] **Publishing.** A version per package, kept by release-please from the commits; a tag
@@ -223,11 +229,28 @@ All depend on `monorepo-detected` or on a detection of one tool.
 | `docker-no-secrets-in-build` | No `ARG` or `ENV` that is named like a credential | ts | |
 | `docker-compose-images-pinned` | Compose services name image versions | ts | |
 
-### `settings` — how the repository is configured on its platform
+### `ownership` — who owns the code *(started)*
+
+- [x] `ownership-codeowners-exists`, `ownership-codeowners-syntax-valid` (with
+      `requireCatchAll`), `ownership-codeowners-owners-exist` (with a fix that removes former
+      members): the standard catalog's three.
+
+| Id | What must be true | Kind | Fix |
+|---|---|---|---|
+| `ownership-codeowners-owners-are-teams` | Owners are teams, not people who may leave | ts | |
+| `ownership-codeowners-patterns-match` | Every pattern matches a file that exists | ts | yes |
+| `ownership-codeowners-covers-everything` | Every file has an owner by some line | ts | |
+| `ownership-codeowners-owners-can-review` | Every owner has write access to the repository | ts | |
+
+### `settings` — how the repository is configured on its platform *(started)*
 
 Read from the settings snapshot alone, so evaluated without downloading the repository.
 Provider-neutral where the engine's snapshot is; what needs `raw` goes to a `github` package
 that declares `providers`.
+
+- [x] `settings-default-branch-name` (several names), `settings-default-branch-protected`,
+      `settings-default-branch-requires-review`, `settings-has-description` (a least length),
+      `settings-recently-active`: the standard catalog's five.
 
 | Id | What must be true | Kind | Fix |
 |---|---|---|---|
@@ -248,7 +271,13 @@ that declares `providers`.
 | `security-updates-configured` | Dependabot or Renovate is configured for the ecosystems present | ts | |
 | `security-policy-has-contact` | `SECURITY.md` says how to report: an address or a link | ts | |
 
-### `contents` — small things a repository should and should not hold
+### `contents` — small things a repository should and should not hold *(started)*
+
+- [x] `contents-gitignore-exists` (the fix adds what the ecosystems it finds leave behind),
+      `contents-no-large-files` (with paths a policy lets be), `contents-ci-pipeline-exists`
+      (eleven CI systems, and a parameter for those that count): the standard catalog's three.
+- [ ] `contents-ci-pipeline-exists` is what §2.2 calls `ci-detected`, with a verdict. Decide
+      whether the detection is its own recipe, in a `ci` package, once something depends on it.
 
 | Id | What must be true | Kind | Fix |
 |---|---|---|---|

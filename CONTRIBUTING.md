@@ -37,6 +37,11 @@ Checked by `bun run check`:
 Checked by a reviewer:
 
 - **One thing.** Two rules are two recipes, linked with `dependsOn` if one needs the other.
+- **A provider in the id only when the recipe is about that provider alone.** Such a recipe
+  begins with the provider's name — `github-…`, in the `github` package — and declares
+  `providers`. A recipe about every provider names none, and where another provider will need
+  something of it — a place a file is read from, a syntax, a field of the settings — its code
+  says so in a comment that begins `TODO(providers):`.
 - **Declarative unless the rule needs logic.** A declarative recipe runs no code of its own, and
   a reviewer should not have to read TypeScript to learn that a file must exist.
 - **Nothing at run time but the SDK.** A code recipe imports from `@lanterna-rubra/sdk` and from
