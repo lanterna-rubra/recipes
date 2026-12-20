@@ -10,6 +10,17 @@
         "@types/bun": "^1.5.0",
       },
     },
+    "packages/contents": {
+      "name": "@lanterna-rubra/recipes-contents",
+      "version": "0.1.0",
+      "devDependencies": {
+        "@lanterna-rubra/sdk": "^0.4.0",
+        "@types/bun": "latest",
+      },
+      "peerDependencies": {
+        "@lanterna-rubra/sdk": "^0.4.0",
+      },
+    },
     "packages/docs": {
       "name": "@lanterna-rubra/recipes-docs",
       "version": "0.1.0",
@@ -32,6 +43,28 @@
         "@lanterna-rubra/sdk": "^0.4.0",
       },
     },
+    "packages/ownership": {
+      "name": "@lanterna-rubra/recipes-ownership",
+      "version": "0.1.0",
+      "devDependencies": {
+        "@lanterna-rubra/sdk": "^0.4.0",
+        "@types/bun": "latest",
+      },
+      "peerDependencies": {
+        "@lanterna-rubra/sdk": "^0.4.0",
+      },
+    },
+    "packages/settings": {
+      "name": "@lanterna-rubra/recipes-settings",
+      "version": "0.1.0",
+      "devDependencies": {
+        "@lanterna-rubra/sdk": "^0.4.0",
+        "@types/bun": "latest",
+      },
+      "peerDependencies": {
+        "@lanterna-rubra/sdk": "^0.4.0",
+      },
+    },
   },
   "packages": {
     "@lanterna-rubra/cli": ["@lanterna-rubra/cli@0.4.0", "", { "dependencies": { "@lanterna-rubra/core": "0.4.0", "@lanterna-rubra/declarative": "0.4.0", "@lanterna-rubra/provider-github": "0.4.0", "@lanterna-rubra/sdk": "0.4.0", "@lanterna-rubra/standard-catalog": "0.4.0", "yaml": "^2.9.1" }, "bin": { "lr": "src/bin.ts" } }, "sha512-gc/Nc5hJ9kWb0KCFIl8a1Oy/J0ZD656PIInGuk1lwpgnGfa+C6S/8PyzbFrtdRyOg52HqVgYkwlIGKsf41DQOg=="],
@@ -42,9 +75,15 @@
 
     "@lanterna-rubra/provider-github": ["@lanterna-rubra/provider-github@0.4.0", "", { "dependencies": { "@lanterna-rubra/core": "0.4.0" } }, "sha512-y7bwQO3ERBxQIeFjW/IEO+zcH3c9N7wz+Zzc7d2mkSSwdy1breBDHQSCESexslKxdZhZOvcNszgx+cCsT9JiCg=="],
 
+    "@lanterna-rubra/recipes-contents": ["@lanterna-rubra/recipes-contents@workspace:packages/contents"],
+
     "@lanterna-rubra/recipes-docs": ["@lanterna-rubra/recipes-docs@workspace:packages/docs"],
 
     "@lanterna-rubra/recipes-monorepo": ["@lanterna-rubra/recipes-monorepo@workspace:packages/monorepo"],
+
+    "@lanterna-rubra/recipes-ownership": ["@lanterna-rubra/recipes-ownership@workspace:packages/ownership"],
+
+    "@lanterna-rubra/recipes-settings": ["@lanterna-rubra/recipes-settings@workspace:packages/settings"],
 
     "@lanterna-rubra/sdk": ["@lanterna-rubra/sdk@0.4.0", "", { "dependencies": { "@lanterna-rubra/core": "0.4.0", "@lanterna-rubra/declarative": "0.4.0", "zod": "^4.6.7" } }, "sha512-5+XFFCDjqmUvMOIq0dB96dfKUej/clvFntMFWiMhQlPCsvonI5/yBuEI5fMCWd1EFtoX4OZY2qrgKVW83J1ggQ=="],
 

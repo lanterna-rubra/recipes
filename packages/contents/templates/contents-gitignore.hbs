@@ -1,0 +1,64 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Local environment
+.env
+.env.local
+
+# Logs
+*.log
+{{#if node}}
+
+# Node
+node_modules/
+coverage/
+*.tsbuildinfo
+{{/if}}
+{{#if python}}
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+{{/if}}
+{{#if go}}
+
+# Go
+*.test
+*.out
+{{/if}}
+{{#if rust}}
+
+# Rust
+target/
+{{/if}}
+{{#if java}}
+
+# Java
+*.class
+target/
+.gradle/
+build/
+{{/if}}
+{{#if dotnet}}
+
+# .NET
+bin/
+obj/
+{{/if}}
+{{#if terraform}}
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+{{/if}}

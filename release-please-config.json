@@ -6,7 +6,10 @@
   "include-component-in-tag": true,
   "pull-request-header": "<p align=\"center\"><img src=\"https://avatars.githubusercontent.com/u/369867622?s=120\" width=\"96\" alt=\"Lanterna Rubra\"></p>\n\nMerging this pull request releases the packages below: a tag and a GitHub release for each, and its tarball staged on npm for an owner to approve.",
   "packages": {
+    "packages/contents": {},
     "packages/docs": {},
-    "packages/monorepo": {}
+    "packages/monorepo": {},
+    "packages/ownership": {},
+    "packages/settings": {}
   }
 }
