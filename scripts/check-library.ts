@@ -1,0 +1,105 @@
+/**
+ * The library's own rules, on top of what `lr validate` checks in each package:
+ *
+ *   - a package is a directory `packages/<subject>` named `@lanterna-rubra/recipes-<subject>`;
+ *   - `lr validate` has nothing to say about it, warnings included;
+ *   - every recipe is a directory `recipes/<id>/` with its test, and its id begins with `<subject>-`;
+ *   - every template begins with `<subject>-`;
+ *   - no id and no template name appears in two packages;
+ *   - the tests of every package pass.
+ *
+ * Ids and template names are one set across every package a control repo names, and a control
+ * repo may name any two packages of this library: what the engine refuses there is refused here.
+ *
+ *   bun run library
+ *
+ * `lr` is the command in $LR, else the one that is installed, else the one in a checkout of
+ * lanterna-rubra next to this repository.
+ */
+import { existsSync, readdirSync, statSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+
+const root = resolve(import.meta.dir, "..");
+const SCOPE = "@lanterna-rubra/recipes-";
+
+interface Validation {
+  kind: string;
+  valid: boolean;
+  recipes: { id: string; origin: string; file: string | null }[];
+  issues: { severity: string; code: string; file?: string; message: string }[];
+}
+
+function lrCommand(): string[] {
+  if (process.env.LR) return process.env.LR.split(" ");
+  const installed = Bun.which("lr", { PATH: `${join(root, "node_modules/.bin")}:${process.env.PATH ?? ""}` });
+  if (installed) return [installed];
+  const checkout = join(root, "../lanterna-rubra/packages/cli/src/bin.ts");
+  if (existsSync(checkout)) return [process.execPath, checkout];
+  throw new Error("lr was not found: install it, set LR to its command, or check out lanterna-rubra next to this repository");
+}
+
+const lr = lrCommand();
+const problems: string[] = [];
+const owners = { ids: new Map<string, string>(), templates: new Map<string, string>() };
+
+/** Records the name under its package, and reports it when another package has it already. */
+function claim(kind: "ids" | "templates", name: string, subject: string): void {
+  const other = owners[kind].get(name);
+  if (other !== undefined) problems.push(`${subject}: ${name} is also in packages/${other}`);
+  else owners[kind].set(name, subject);
+}
+
+const packagesDir = join(root, "packages");
+const subjects = readdirSync(packagesDir)
+  .filter((entry) => statSync(join(packagesDir, entry)).isDirectory())
+  .sort();
+if (subjects.length === 0) problems.push("packages/ has no package");
+
+for (const subject of subjects) {
+  const dir = join(packagesDir, subject);
+  const fail = (message: string) => problems.push(`${subject}: ${message}`);
+
+  const manifest = (await Bun.file(join(dir, "package.json")).json()) as { name?: string };
+  if (manifest.name !== SCOPE + subject) fail(`package.json name is ${JSON.stringify(manifest.name)}, expected ${SCOPE}${subject}`);
+
+  const validated = Bun.spawnSync([...lr, "validate", "--format", "json"], { cwd: dir, stderr: "pipe" });
+  let validation: Validation;
+  try {
+    validation = JSON.parse(validated.stdout.toString()) as Validation;
+  } catch {
+    fail(`lr validate did not answer: ${validated.stderr.toString().trim() || `exit code ${validated.exitCode}`}`);
+    continue;
+  }
+  if (validation.kind !== "package") fail(`lr sees a ${validation.kind}, not a package of recipes`);
+  for (const issue of validation.issues) fail(`lr validate, ${issue.severity}: ${issue.message}`);
+
+  for (const recipe of validation.recipes.filter((entry) => entry.origin !== "standard")) {
+    claim("ids", recipe.id, subject);
+    if (!recipe.id.startsWith(`${subject}-`)) fail(`recipe ${recipe.id}: its id must begin with ${subject}-`);
+    const file = recipe.file ?? "";
+    if (!new RegExp(`^recipes/${recipe.id}/recipe\\.(yml|yaml|ts)$`).test(file)) {
+      fail(`recipe ${recipe.id}: found in ${file}, expected recipes/${recipe.id}/recipe.yml or recipe.ts`);
+    } else if (!existsSync(join(dir, dirname(file), "recipe.test.ts"))) {
+      fail(`recipe ${recipe.id}: no ${dirname(file)}/recipe.test.ts`);
+    }
+  }
+
+  const templatesDir = join(dir, "templates");
+  for (const template of existsSync(templatesDir) ? readdirSync(templatesDir).sort() : []) {
+    claim("templates", template, subject);
+    if (!template.startsWith(`${subject}-`)) fail(`template ${template}: its name must begin with ${subject}-`);
+  }
+
+  console.log(`\n${SCOPE}${subject}`);
+  const tested = Bun.spawnSync([...lr, "test"], { cwd: dir, stdout: "inherit", stderr: "inherit" });
+  if (tested.exitCode !== 0) fail("lr test failed");
+}
+
+console.log("");
+if (problems.length > 0) {
+  for (const problem of problems) console.error(`✗ ${problem}`);
+  process.exit(1);
+}
+console.log(
+  `✓ ${subjects.length} package${subjects.length === 1 ? "" : "s"}, ${owners.ids.size} recipe${owners.ids.size === 1 ? "" : "s"}`,
+);

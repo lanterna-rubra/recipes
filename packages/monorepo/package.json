@@ -1,0 +1,29 @@
+{
+  "name": "@lanterna-rubra/recipes-monorepo",
+  "version": "0.1.0",
+  "description": "Lanterna Rubra recipes about repositories that hold several packages",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lanterna-rubra/recipes.git",
+    "directory": "packages/monorepo"
+  },
+  "type": "module",
+  "lanterna-rubra": {
+    "kind": "recipes"
+  },
+  "files": [
+    "recipes"
+  ],
+  "scripts": {
+    "test": "lr test",
+    "validate": "lr validate"
+  },
+  "peerDependencies": {
+    "@lanterna-rubra/sdk": "^0.3.0"
+  },
+  "devDependencies": {
+    "@lanterna-rubra/sdk": "^0.3.0",
+    "@types/bun": "latest"
+  }
+}

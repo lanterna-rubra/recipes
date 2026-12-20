@@ -1,0 +1,30 @@
+{
+  "name": "@lanterna-rubra/recipes-docs",
+  "version": "0.1.0",
+  "description": "Lanterna Rubra recipes about the documents a repository keeps for the people who use it and contribute to it",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lanterna-rubra/recipes.git",
+    "directory": "packages/docs"
+  },
+  "type": "module",
+  "lanterna-rubra": {
+    "kind": "recipes"
+  },
+  "files": [
+    "recipes",
+    "templates"
+  ],
+  "scripts": {
+    "test": "lr test",
+    "validate": "lr validate"
+  },
+  "peerDependencies": {
+    "@lanterna-rubra/sdk": "^0.3.0"
+  },
+  "devDependencies": {
+    "@lanterna-rubra/sdk": "^0.3.0",
+    "@types/bun": "latest"
+  }
+}

@@ -1,0 +1,5 @@
+node_modules/
+.lanterna-rubra/
+*.tgz
+.DS_Store
+.idea/
