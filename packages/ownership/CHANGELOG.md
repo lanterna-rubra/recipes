@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/lanterna-rubra/recipes/compare/recipes-ownership-v0.1.0...recipes-ownership-v0.1.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* contents, ownership and settings reach npm with the sdk range that includes 0.5 ([#6](https://github.com/lanterna-rubra/recipes/issues/6)) ([83a7927](https://github.com/lanterna-rubra/recipes/commit/83a792788c59ed8eb27af0fca77b8714ceed4a61))
+
 ## 0.1.0 (2026-12-20)
 
 
