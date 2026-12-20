@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/lanterna-rubra/lanterna-rubra/main/packages/declarative/schema/recipe.schema.json
+apiVersion: lanterna-rubra/v1
+kind: Recipe
+metadata:
+  id: docs-code-of-conduct-exists
+  version: 0.1.0
+  title: "Repository has a code of conduct"
+  description: >-
+    A code of conduct says how the people of a project are expected to treat one another, and
+    where to turn when someone does not. It is looked for in the repository root, .github/ and
+    docs/.
+  severity: low
+  category: documentation
+  tags: [community]
+spec:
+  params:
+    contact:
+      type: string
+      default: ""
+      description: >-
+        Where a report of unacceptable behavior goes — an address or a link — as the code of
+        conduct the fix adds will state it. Left empty, the fix leaves a placeholder to fill in.
+  check:
+    fileExists: "{,.github/,docs/}{CODE_OF_CONDUCT,Code_of_Conduct,code_of_conduct}{,.md,.rst,.txt}"
+  failureMessage: >-
+    No code of conduct found (looked for CODE_OF_CONDUCT.md in the repository root, .github/
+    and docs/). Add one that says what is expected of participants and where to report.
+  fix:
+    title: Add a code of conduct
+    body: |-
+      This repository has no code of conduct.
+
+      This pull request adds the Contributor Covenant, version 2.0, as `CODE_OF_CONDUCT.md` —
+      the text GitHub offers. Before merging, check that it names where a report goes.
+    createFile:
+      path: CODE_OF_CONDUCT.md
+      template: docs-code-of-conduct.md.hbs

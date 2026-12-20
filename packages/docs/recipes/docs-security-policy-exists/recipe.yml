@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/lanterna-rubra/lanterna-rubra/main/packages/declarative/schema/recipe.schema.json
+apiVersion: lanterna-rubra/v1
+kind: Recipe
+metadata:
+  id: docs-security-policy-exists
+  version: 0.1.0
+  title: "Repository has a security policy"
+  description: >-
+    A security policy tells someone who has found a vulnerability how to report it privately,
+    instead of opening a public issue. It is looked for in the repository root, .github/ and
+    docs/.
+  severity: medium
+  category: security
+  tags: [community]
+spec:
+  params:
+    contact:
+      type: string
+      default: ""
+      description: >-
+        Where a vulnerability is reported — an address or a link — as the policy the fix adds
+        will state it. Left empty, the fix leaves a placeholder to fill in.
+  check:
+    fileExists: "{,.github/,docs/}{SECURITY,Security,security}{,.md,.rst,.txt}"
+  failureMessage: >-
+    No security policy found (looked for SECURITY.md in the repository root, .github/ and
+    docs/). Add one that says how to report a vulnerability privately.
+  fix:
+    title: Add a security policy
+    body: |-
+      This repository has no security policy.
+
+      This pull request adds a starter `SECURITY.md`. Please replace the placeholders before
+      merging: where a report goes, what the reporter can expect, and which versions are fixed.
+    createFile:
+      path: SECURITY.md
+      template: docs-security.md.hbs
