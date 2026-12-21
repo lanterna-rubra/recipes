@@ -6,6 +6,7 @@
  *   - every recipe is a directory `recipes/<id>/` with its test, and its id begins with `<subject>-`;
  *   - every template begins with `<subject>-`;
  *   - no id and no template name appears in two packages;
+ *   - `.github/CODEOWNERS` names owners for the package, in a line of its own: `/packages/<subject>/`;
  *   - the tests of every package pass.
  *
  * Ids and template names are one set across every package a control repo names, and a control
@@ -18,6 +19,8 @@
  */
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+
+import { parseCodeowners } from "@lanterna-rubra/sdk/parsers";
 
 const root = resolve(import.meta.dir, "..");
 const SCOPE = "@lanterna-rubra/recipes-";
@@ -47,6 +50,17 @@ function claim(kind: "ids" | "templates", name: string, subject: string): void {
   else owners[kind].set(name, subject);
 }
 
+/** The owners `.github/CODEOWNERS` names for each pattern, and what is wrong with the file itself. */
+const CODEOWNERS = ".github/CODEOWNERS";
+const owned = new Map<string, string[]>();
+if (existsSync(join(root, CODEOWNERS))) {
+  const codeowners = parseCodeowners(await Bun.file(join(root, CODEOWNERS)).text());
+  for (const problem of codeowners.problems) problems.push(`${CODEOWNERS}, line ${problem.line}: ${problem.problem}`);
+  for (const entry of codeowners.entries) owned.set(entry.pattern, entry.owners);
+} else {
+  problems.push(`${CODEOWNERS} is missing: every package has named owners`);
+}
+
 const packagesDir = join(root, "packages");
 const subjects = readdirSync(packagesDir)
   .filter((entry) => statSync(join(packagesDir, entry)).isDirectory())
@@ -56,6 +70,9 @@ if (subjects.length === 0) problems.push("packages/ has no package");
 for (const subject of subjects) {
   const dir = join(packagesDir, subject);
   const fail = (message: string) => problems.push(`${subject}: ${message}`);
+
+  if (existsSync(join(root, CODEOWNERS)) && (owned.get(`/packages/${subject}/`) ?? []).length === 0)
+    fail(`${CODEOWNERS} names no owner for /packages/${subject}/`);
 
   const manifest = (await Bun.file(join(dir, "package.json")).json()) as { name?: string };
   if (manifest.name !== SCOPE + subject) fail(`package.json name is ${JSON.stringify(manifest.name)}, expected ${SCOPE}${subject}`);
@@ -93,6 +110,12 @@ for (const subject of subjects) {
   console.log(`\n${SCOPE}${subject}`);
   const tested = Bun.spawnSync([...lr, "test"], { cwd: dir, stdout: "inherit", stderr: "inherit" });
   if (tested.exitCode !== 0) fail("lr test failed");
+}
+
+// A line for a package that is gone would name owners of nothing.
+for (const pattern of owned.keys()) {
+  const subject = /^\/packages\/([^/*]+)\/?$/.exec(pattern)?.[1];
+  if (subject !== undefined && !subjects.includes(subject)) problems.push(`${CODEOWNERS}: ${pattern} is not a package of this library`);
 }
 
 console.log("");

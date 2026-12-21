@@ -47,7 +47,8 @@ bun run check
 ```
 
 `bun run check` type-checks, checks the formatting, and then in every package runs
-`lr validate`, the library's rules and the recipes' tests. Inside a package, `lr` works as it
+`lr validate`, the library's rules and the recipes' tests, and holds every recipe to the part
+of the review checklist a program can decide ([CONTRIBUTING.md](CONTRIBUTING.md)). Inside a package, `lr` works as it
 does in a control repo: `lr recipe new <id>`, `lr test`, `lr validate`, `lr run --repo <path>`.
 
 `bun install` brings `lr` with it. To check against a checkout of `lanterna-rubra` instead:
