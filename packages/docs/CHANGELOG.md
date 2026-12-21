@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.0](https://github.com/lanterna-rubra/recipes/compare/recipes-docs-v0.1.1...recipes-docs-v0.2.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* a recipe's id no longer begins with its package's subject ([#12](https://github.com/lanterna-rubra/recipes/issues/12))
+
+### Features
+
+* a recipe's id no longer begins with its package's subject ([#12](https://github.com/lanterna-rubra/recipes/issues/12)) ([337c955](https://github.com/lanterna-rubra/recipes/commit/337c955498aaa46ae9023e23dc574197b49ced9c))
+
 ## [0.1.1](https://github.com/lanterna-rubra/recipes/compare/recipes-docs-v0.1.0...recipes-docs-v0.1.1) (2026-12-20)
 
 
