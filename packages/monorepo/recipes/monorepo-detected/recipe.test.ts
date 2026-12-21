@@ -198,6 +198,17 @@ testRecipe(recipe, {
     expect: "pass",
     data: found(["maven"], [], [pkg("core", "acme-core", "core/pom.xml", "maven"), pkg("web", "acme-web", "web/pom.xml", "maven")]),
   },
+  "Maven modules, and nothing of a comment that never ends": {
+    files: {
+      "pom.xml":
+        "<project><artifactId>parent</artifactId><modules><module>core</module><!-- one --><module>web</module>\n<!-- <module>gone</module></modules></project>",
+      "core/pom.xml": "<project><artifactId>acme-core</artifactId></project>",
+      "web/pom.xml": "<project><artifactId>acme-web</artifactId></project>",
+      "gone/pom.xml": "<project><artifactId>gone</artifactId></project>",
+    },
+    expect: "pass",
+    data: found(["maven"], [], [pkg("core", "acme-core", "core/pom.xml", "maven"), pkg("web", "acme-web", "web/pom.xml", "maven")]),
+  },
   "Gradle projects, in Groovy": {
     files: {
       "settings.gradle": "rootProject.name = 'acme'\n// include ':gone'\ninclude ':app', ':libs:core'\nincludeBuild 'build-logic'\n",

@@ -163,6 +163,24 @@ function gradleIncludes(source: string): string[] {
   return projects.filter((project) => project !== "");
 }
 
+/**
+ * XML without its comments, read in one pass. A space stands where each comment was, so what stood on its two sides
+ * cannot join into the start of a new comment, and a comment that never ends takes the rest of the file with it.
+ */
+function withoutXmlComments(source: string): string {
+  let plain = "";
+  let at = 0;
+  let open = source.indexOf("<!--");
+  while (open !== -1) {
+    plain += `${source.slice(at, open)} `;
+    const close = source.indexOf("-->", open + 4);
+    if (close === -1) return plain;
+    at = close + 3;
+    open = source.indexOf("<!--", at);
+  }
+  return plain + source.slice(at);
+}
+
 /** What the repository is, or `null` when nothing in it says it is a monorepo. */
 export async function detectMonorepo(files: Files): Promise<Monorepo | null> {
   const workspaces = new Set<Workspaces>();
@@ -221,7 +239,7 @@ export async function detectMonorepo(files: Files): Promise<Monorepo | null> {
   }
 
   // Maven: <modules> of the root pom.
-  const pom = ((await read(files, "pom.xml")) ?? "").replace(/<!--[\s\S]*?-->/g, "");
+  const pom = withoutXmlComments((await read(files, "pom.xml")) ?? "");
   const modules = [...pom.matchAll(/<module>\s*([^<\s]+)\s*<\/module>/g)].map((match) => match[1] ?? "");
   if (modules.length > 0) {
     workspaces.add("maven");
