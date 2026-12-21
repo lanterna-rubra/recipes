@@ -34,6 +34,9 @@ Checked by `bun run check`, on every pull request:
 - `lr validate` reports nothing in the package, warnings included.
 - The tests pass, and the code is formatted (`bun run format`).
 - The package has owners: a line of its own in `.github/CODEOWNERS`, `/packages/<subject>/`.
+- [RECIPES.md](RECIPES.md), the index of the library, is what the recipes say: it is written by
+  `bun run index`, never by hand, and a change to a recipe's title, severity, category, tags or
+  fix comes with the file written again.
 
 And, of the checklist a recipe is reviewed against, what a program can decide. Each rule has a
 name, which the check prints beside what it found:
@@ -49,6 +52,7 @@ name, which the check prints beside what it found:
 | `deterministic` | Recipe code reads no wall clock (`Date.now`, `new Date()`: use `ctx.clock`), no randomness and nothing of the process it runs in, calls no `fetch` (use `ctx.http`) and sets no timer. Of the runtime it uses parsers alone: `Bun.YAML`, `Bun.TOML`, `Bun.JSONC`, `Bun.semver`. |
 | `test-pass`, `test-fail` | The recipe's test has a case that expects `pass` and a case that expects `fail`. |
 | `test-not-applicable` | A recipe that declares `appliesTo` or `providers` has a case that expects `not_applicable`. |
+| `maturity` | A recipe that is not yet stable says so with the tag `experimental`, and in no other way: no `stable`, `beta`, `alpha`, `preview`, `draft` or `wip`. |
 
 A recipe that has a reason to break one of these says so in a comment in one of its own files,
 where a reviewer reads it:
@@ -83,6 +87,35 @@ Checked by a reviewer — what is left of the checklist, and what the rules abov
 - **A fix, if there is one, changes the minimum** and never guesses what only the owners know.
   A recipe without a fix is better than a fix that is wrong.
 - **An allowance**, when the change adds one: that its reason holds.
+
+## Maturity
+
+A recipe is **stable** or **experimental**, and says which with one tag:
+
+```yaml
+metadata:
+  tags: [experimental]
+```
+
+A recipe without the tag is stable. Nothing else says it — not another tag, not the version, not
+the title — so that the [index](RECIPES.md), and whoever writes a policy, read one thing.
+
+- **Stable** is a promise to whoever applies the recipe: a change that can turn a passing
+  repository into a failing one is a major version of the recipe, and of its package
+  ([Versions](#versions)).
+- **Experimental** is a recipe that is here to be tried. Its check, its parameters and its
+  defaults may change in any release, and it may be withdrawn. It keeps every other rule of
+  this page: tests, a description, defaults, owners. Whoever applies one applies it as
+  `advisory`.
+- **A recipe becomes stable** in a pull request that removes the tag, and says what it was
+  tried on: the repositories it was run over, and that what it found there was right. From
+  that release on, the promise holds.
+- **A stable recipe does not become experimental again.** One that turned out wrong is fixed in
+  a major version, or replaced by a recipe with another id.
+
+A new recipe may come in either way. One whose rule is settled practice — a file that must
+exist — can be stable from its first release; one that parses, guesses or reads a setting that
+differs between providers is better tried first.
 
 ## Owners
 

@@ -13,8 +13,10 @@
     "format:check": "bun fmt --check",
     "library": "bun run scripts/check-library.ts",
     "checklist": "bun run scripts/check-checklist.ts",
+    "index": "bun run scripts/build-index.ts",
+    "index:check": "bun run scripts/build-index.ts --check",
     "publish:npm": "bun run scripts/publish.ts",
-    "check": "bun run typecheck && bun run format:check && bun run library && bun run checklist"
+    "check": "bun run typecheck && bun run format:check && bun run library && bun run checklist && bun run index:check"
   },
   "devDependencies": {
     "@lanterna-rubra/cli": "^0.4.0",

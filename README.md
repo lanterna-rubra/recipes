@@ -22,6 +22,9 @@ recipes by policy. Nothing of a package applies until a policy says so.
 | [`@lanterna-rubra/recipes-ownership`](packages/ownership) | Who owns the code of a repository | 3 |
 | [`@lanterna-rubra/recipes-settings`](packages/settings) | How a repository is configured on its platform | 5 |
 
+Every recipe is listed in [RECIPES.md](RECIPES.md): what must be true, its severity and
+category, whether it has a fix, and whether it is stable or still experimental.
+
 Every recipe of the product's own standard catalog has its counterpart here, most of them
 wider. A recipe names a provider in its id only when it is about that provider alone; none of
 these is.
@@ -37,6 +40,8 @@ packages/<subject>/            one package: @lanterna-rubra/recipes-<subject>
 │   └── fixtures/
 └── templates/<subject>-*.hbs  templates the fixes render
 scripts/check-library.ts       the library's own rules, on top of lr validate
+scripts/check-checklist.ts     the review checklist, as far as a program can decide it
+scripts/build-index.ts         writes RECIPES.md from what the recipes say of themselves
 ```
 
 ## Working on it
@@ -48,11 +53,12 @@ bun run check
 
 `bun run check` type-checks, checks the formatting, and then in every package runs
 `lr validate`, the library's rules and the recipes' tests, and holds every recipe to the part
-of the review checklist a program can decide ([CONTRIBUTING.md](CONTRIBUTING.md)). Inside a package, `lr` works as it
-does in a control repo: `lr recipe new <id>`, `lr test`, `lr validate`, `lr run --repo <path>`.
+of the review checklist a program can decide ([CONTRIBUTING.md](CONTRIBUTING.md)), and checks
+that [RECIPES.md](RECIPES.md) is current: `bun run index` writes it again after a recipe
+changed. Inside a package, `lr` works as it does in a control repo: `lr recipe new <id>`, `lr test`, `lr validate`, `lr run --repo <path>`.
 
 `bun install` brings `lr` with it. To check against a checkout of `lanterna-rubra` instead:
-`LR="bun ../lanterna-rubra/packages/cli/src/bin.ts" bun run check`.
+`LR="bun $PWD/../lanterna-rubra/packages/cli/src/bin.ts" bun run check`.
 
 ## Releases
 

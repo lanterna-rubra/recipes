@@ -15,7 +15,8 @@
  *   bun run library
  *
  * `lr` is the one this repository installs (`@lanterna-rubra/cli`), or the command in $LR —
- * `LR="bun ../lanterna-rubra/packages/cli/src/bin.ts"` to check against a checkout.
+ * `LR="bun $PWD/../lanterna-rubra/packages/cli/src/bin.ts"` to check against a checkout: each package
+ * runs it from its own directory, so the path is a whole one.
  */
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

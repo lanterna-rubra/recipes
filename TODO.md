@@ -336,10 +336,13 @@ main roadmap, to be raised there when a recipe actually needs it.
 
 - [ ] **Presets**: policy files to copy into a control repo (`examples/policies/open-source.yml`,
       `internal-service.yml`), each naming recipes across packages with sensible enforcement.
-- [ ] **An index**: a page built from the manifests — what each recipe checks, severity,
-      category, whether it has a fix — and `docsUrl` of every recipe pointing at its entry.
-- [ ] **Maturity**: a tag, `experimental` or `stable`, and the rule that only a recipe that
-      passed the run over real repositories (§1) is `stable`.
+- [x] **An index**: `RECIPES.md`, written by `bun run index` from the manifests — what each
+      recipe checks, severity, category, tags, whether it has a fix, its maturity — and held
+      current by `bun run check`. Left: `docsUrl` of every recipe pointing at its entry.
+- [x] **Maturity**: one tag, `experimental`; a recipe without it is stable. The checklist
+      refuses every other way of saying it, and `CONTRIBUTING.md` says what each promises.
+      Left to decide: whether the recipes that were here before the tag, stable by default,
+      should first pass the run over real repositories (§1).
 - [ ] **`bun run new <subject> <id>`**: `lr recipe new` in the right package, creating the
       package when the subject is new.
 - [ ] **A path to the standard catalog**: what makes a recipe here a candidate to ship with
