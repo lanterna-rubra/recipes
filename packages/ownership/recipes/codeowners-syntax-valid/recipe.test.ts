@@ -6,6 +6,11 @@ import recipe from "./recipe.ts";
 testRecipe(
   recipe,
   {
+    "Azure DevOps reads no CODEOWNERS file: it does not apply there": {
+      repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+      files: { CODEOWNERS: "not a line of owners\n" },
+      expect: "not_applicable",
+    },
     "passes for users, teams and e-mail addresses, with comments": {
       files: { ".github/CODEOWNERS": "# Owners\n*       @acme/platform\n/docs/  @alice docs@example.com  # writers\n" },
       expect: "pass",

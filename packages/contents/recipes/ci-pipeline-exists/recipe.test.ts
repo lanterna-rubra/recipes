@@ -2,7 +2,27 @@ import { testRecipe } from "@lanterna-rubra/sdk/testing";
 
 import recipe from "./recipe.ts";
 
+const AZURE_DEVOPS = { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" } as const;
+
 testRecipe(recipe, {
+  "at Azure DevOps, passes with the pipeline file the service proposes": {
+    repo: AZURE_DEVOPS,
+    files: { "azure-pipelines.yml": "trigger: [main]" },
+    expect: "pass",
+    data: { systems: ["azure-pipelines"], paths: ["azure-pipelines.yml"] },
+  },
+  "passes with pipelines kept in a directory of their own, by any of its usual names": {
+    repo: AZURE_DEVOPS,
+    files: { ".pipelines/build/ci.yml": "trigger: [main]", "azure-pipelines-release.yaml": "trigger: none" },
+    expect: "pass",
+    data: { systems: ["azure-pipelines"], paths: [".pipelines/build/ci.yml", "azure-pipelines-release.yaml"] },
+  },
+  "and fails there for a repository whose pipeline is defined in the service alone": {
+    repo: AZURE_DEVOPS,
+    files: { "README.md": "# x" },
+    expect: "fail",
+    message: /^No CI pipeline definition found\./,
+  },
   "passes with a GitHub Actions workflow, and says which system": {
     files: { ".github/workflows/ci.yml": "on: push" },
     expect: "pass",

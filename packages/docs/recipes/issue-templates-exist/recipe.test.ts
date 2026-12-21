@@ -3,6 +3,11 @@ import { testRecipe } from "@lanterna-rubra/sdk/testing";
 import recipe from "./recipe.ts";
 
 testRecipe(recipe, {
+  "Azure DevOps keeps the templates of work items in the project, not in the repository: it does not apply there": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { "README.md": "# x" },
+    expect: "not_applicable",
+  },
   "passes with a template": {
     files: { ".github/ISSUE_TEMPLATE/bug_report.md": "x" },
     expect: "pass",

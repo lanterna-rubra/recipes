@@ -1,6 +1,16 @@
 import { testRecipe } from "@lanterna-rubra/sdk/testing";
 
 testRecipe("recipe.yml", {
+  "the same at Azure DevOps": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { "README.md": "# x" },
+    expect: "pass",
+  },
+  "and fails there without one": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { "main.py": "" },
+    expect: "fail",
+  },
   "passes with a README.md at the root": { files: { "README.md": "# x" }, expect: "pass" },
   "passes with a README without an extension": { files: { README: "x" }, expect: "pass" },
   "passes with a readme in lower case": { files: { "readme.rst": "x" }, expect: "pass" },

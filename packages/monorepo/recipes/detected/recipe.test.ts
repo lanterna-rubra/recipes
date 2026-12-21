@@ -26,6 +26,11 @@ const b = (listedBy: MonorepoPackage["listedBy"]) => pkg("packages/b", "@acme/b"
 // What is not a monorepo.
 testRecipe(recipe, {
   "an empty repository is not one": { files: { "README.md": "# x" }, expect: "not_applicable" },
+  "the same at Azure DevOps: what is read is the repository's files": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { "README.md": "# x" },
+    expect: "not_applicable",
+  },
   "a single package is not one": { files: { "package.json": json({ name: "x" }), "package-lock.json": "{}" }, expect: "not_applicable" },
   "several manifests that nothing ties together are not one": {
     files: { "api/package.json": json({ name: "api" }), "web/package.json": json({ name: "web" }), "tools/go.mod": "module tools" },

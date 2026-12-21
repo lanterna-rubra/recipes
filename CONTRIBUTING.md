@@ -70,9 +70,16 @@ reported as a problem, so none outlives its reason.
 Checked by a reviewer — what is left of the checklist, and what the rules above cannot see:
 
 - **One thing.** Two rules are two recipes, linked with `dependsOn` if one needs the other.
-- **A recipe about every provider names none**, and where another provider will need
-  something of it — a place a file is read from, a syntax, a field of the settings — its code
-  says so in a comment that begins `TODO(providers):`.
+- **A recipe about every provider names none**, and its test has a case for a repository of
+  each: `repo: { provider: "azure-devops", … }`, with the settings as that provider presents
+  them — what the service has no counterpart for is absent, never `false`. Where providers
+  differ — a place a file is read from, a syntax, a field of the settings — the recipe reads
+  each one's own, chosen by `ctx.repo.provider`, and its code says so where it does. Where a
+  provider that is not supported yet will need something of it, the code says so in a comment
+  that begins `TODO(providers):`.
+- **A recipe that has nothing to read at one provider** declares the others in `providers`
+  and is `not_applicable` there. If the rule is not that provider's own — a description, a
+  CODEOWNERS file — its id names none, and it says so with an allowance of `provider-in-id`.
 - **Declarative unless the rule needs logic.** A declarative recipe runs no code of its own, and
   a reviewer should not have to read TypeScript to learn that a file must exist.
 - **An id that reads as a statement** of what is true — `base-image-pinned`, in the package

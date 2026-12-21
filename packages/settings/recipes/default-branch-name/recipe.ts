@@ -17,9 +17,8 @@ export default defineRecipe({
   }),
 
   async check(ctx) {
-    // TODO(providers): the snapshot names no provider, and every provider has a default
-    // branch. When another provider is added, see that it fills `defaultBranch.name` with the
-    // bare name — Azure DevOps reports `refs/heads/main` — or every repository there fails.
+    // Every provider has a default branch, and the snapshot holds its bare name whatever the
+    // provider calls it: `main` at Azure DevOps too, where the service says `refs/heads/main`.
     const name = (await ctx.settings.get()).defaultBranch?.name;
     const { names } = ctx.params;
     const wanted = names.length === 1 ? `"${names[0]}"` : `one of ${names.map((each) => `"${each}"`).join(", ")}`;

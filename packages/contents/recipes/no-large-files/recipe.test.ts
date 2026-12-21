@@ -5,6 +5,16 @@ import recipe from "./recipe.ts";
 const megabytes = (n: number) => "x".repeat(Math.round(n * 1024 * 1024));
 
 testRecipe(recipe, {
+  "the same at Azure DevOps": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { "README.md": "# x", "logo.png": megabytes(0.2) },
+    expect: "pass",
+  },
+  "and fails there for a file that is too large": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { "dist/app.bin": megabytes(6) },
+    expect: "fail",
+  },
   "passes when everything is small": { files: { "README.md": "# x", "logo.png": megabytes(0.2) }, expect: "pass" },
   "fails above the default 5 MB, largest first": {
     files: { "README.md": "# x", "dist/app.bin": megabytes(6), "assets/video.mp4": megabytes(7.5) },

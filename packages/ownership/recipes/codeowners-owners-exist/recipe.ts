@@ -13,7 +13,7 @@ export function removeOwnersFromLine(line: string, owners: readonly string[]): s
 
 export default defineRecipe({
   id: "codeowners-owners-exist",
-  version: "0.1.0",
+  version: "0.1.1",
   title: "Everyone in CODEOWNERS is a current member of the organization",
   description:
     "An owner who has left the organization, or a team that no longer exists, cannot review anything. " +
@@ -22,15 +22,16 @@ export default defineRecipe({
   category: "ownership",
   dependsOn: ["codeowners-exists"],
   inputs: ["content", "org"],
+  // checklist: allow provider-in-id — CODEOWNERS is not GitHub's alone — other providers read one too — but Azure DevOps has none, and another name would break every policy that names this one
+  providers: ["github"],
 
   async check(ctx) {
     const { path } = ctx.dep<{ path: string }>("codeowners-exists").data;
     const { entries } = parseCodeowners(await ctx.files.read(path));
 
-    // TODO(providers): the organization's directory answers for the provider the repository is
-    // on, so nothing here names one. When another provider is added, check what a handle is
-    // there — on GitLab an owner may be a group, a nested group or a role (`@@maintainer`) —
-    // and that `ctx.org.exists` resolves each of them.
+    // The organization's directory answers for the provider the repository is on, so nothing
+    // here names one. What a handle is differs by provider — on GitLab an owner may be a group,
+    // a nested group or a role (`@@maintainer`) — and `ctx.org.exists` has to resolve each.
     const evidence: Array<{ path: string; line: number; detail: string }> = [];
     const known = new Map<string, boolean>();
     for (const entry of entries) {

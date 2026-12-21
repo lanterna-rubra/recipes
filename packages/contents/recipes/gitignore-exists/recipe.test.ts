@@ -5,6 +5,16 @@ import { runRecipe, testRecipe } from "@lanterna-rubra/sdk/testing";
 import recipe from "./recipe.ts";
 
 testRecipe(recipe, {
+  "the same at Azure DevOps": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { ".gitignore": "node_modules/\n" },
+    expect: "pass",
+  },
+  "and fails there without one": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { "README.md": "# x" },
+    expect: "fail",
+  },
   "passes with a .gitignore at the root": { files: { ".gitignore": "node_modules/\n" }, expect: "pass" },
   "an empty one is one": { files: { ".gitignore": "" }, expect: "pass" },
   "one in a directory is not the repository's": { files: { "packages/a/.gitignore": "dist/\n" }, expect: "fail" },

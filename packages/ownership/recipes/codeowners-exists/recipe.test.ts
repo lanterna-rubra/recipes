@@ -3,6 +3,11 @@ import { testRecipe } from "@lanterna-rubra/sdk/testing";
 import recipe from "./recipe.ts";
 
 testRecipe(recipe, {
+  "Azure DevOps reads no CODEOWNERS file: it does not apply there, with one or without": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { CODEOWNERS: "* @acme/platform\n" },
+    expect: "not_applicable",
+  },
   "passes when CODEOWNERS is under .github": {
     files: { ".github/CODEOWNERS": "* @acme/platform\n" },
     expect: "pass",

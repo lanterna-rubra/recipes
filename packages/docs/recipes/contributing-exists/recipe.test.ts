@@ -1,6 +1,16 @@
 import { testRecipe } from "@lanterna-rubra/sdk/testing";
 
 testRecipe("recipe.yml", {
+  "the same at Azure DevOps": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { "CONTRIBUTING.md": "# x" },
+    expect: "pass",
+  },
+  "and fails there without one": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { "README.md": "# x" },
+    expect: "fail",
+  },
   "passes with CONTRIBUTING.md at the root": { files: { "CONTRIBUTING.md": "# x" }, expect: "pass" },
   "passes with a guide under .github": { files: { ".github/CONTRIBUTING.md": "# x" }, expect: "pass" },
   "passes with a guide under docs": { files: { "docs/CONTRIBUTING.md": "# x" }, expect: "pass" },
