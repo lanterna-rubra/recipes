@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/lanterna-rubra/lanterna-rubra/main/packages/declarative/schema/recipe.schema.json
+apiVersion: lanterna-rubra/v1
+kind: Recipe
+metadata:
+  id: pull-request-template-exists
+  version: 0.1.0
+  title: "Pull requests start from a template"
+  description: >-
+    A pull request template puts the same questions before every author — what changes, why,
+    and how it was checked — so that a reviewer does not have to ask. It is looked for where
+    GitHub reads one from: the repository root, .github/ and docs/, as one file or as a
+    directory of several.
+  severity: low
+  category: documentation
+  tags: [community]
+spec:
+  check:
+    anyOf:
+      - fileExists: "{,.github/,docs/}{pull_request_template,PULL_REQUEST_TEMPLATE}{,.md,.txt}"
+      - fileExists: "{,.github/,docs/}{pull_request_template,PULL_REQUEST_TEMPLATE}/*.{md,txt}"
+  failureMessage: >-
+    No pull request template found (looked for pull_request_template.md in the repository root,
+    .github/ and docs/). Add one that asks what changes, why, and how it was checked.
+  fix:
+    title: Add a pull request template
+    body: |-
+      This repository has no pull request template.
+
+      This pull request adds `.github/pull_request_template.md`, with three questions: what
+      changes, why, and how it was checked. Change them to what your reviewers ask for.
+    createFile:
+      path: .github/pull_request_template.md
+      template: docs-pull-request-template.md.hbs

@@ -5,75 +5,75 @@
     "": {
       "name": "lanterna-rubra-recipes",
       "devDependencies": {
-        "@lanterna-rubra/cli": "^0.4.0",
-        "@lanterna-rubra/sdk": "^0.4.0",
+        "@lanterna-rubra/cli": "^0.5.0",
+        "@lanterna-rubra/sdk": "^0.5.0",
         "@types/bun": "^1.5.0",
       },
     },
     "packages/contents": {
       "name": "@lanterna-rubra/recipes-contents",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "devDependencies": {
-        "@lanterna-rubra/sdk": "^0.4.0",
+        "@lanterna-rubra/sdk": "^0.5.0",
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": ">=0.4.0 <0.6.0",
+        "@lanterna-rubra/sdk": ">=0.5.0 <0.7.0",
       },
     },
     "packages/docs": {
       "name": "@lanterna-rubra/recipes-docs",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "devDependencies": {
-        "@lanterna-rubra/sdk": "^0.4.0",
+        "@lanterna-rubra/sdk": "^0.5.0",
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": ">=0.4.0 <0.6.0",
+        "@lanterna-rubra/sdk": ">=0.5.0 <0.7.0",
       },
     },
     "packages/monorepo": {
       "name": "@lanterna-rubra/recipes-monorepo",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "devDependencies": {
-        "@lanterna-rubra/sdk": "^0.4.0",
+        "@lanterna-rubra/sdk": "^0.5.0",
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": ">=0.4.0 <0.6.0",
+        "@lanterna-rubra/sdk": ">=0.5.0 <0.7.0",
       },
     },
     "packages/ownership": {
       "name": "@lanterna-rubra/recipes-ownership",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "devDependencies": {
-        "@lanterna-rubra/sdk": "^0.4.0",
+        "@lanterna-rubra/sdk": "^0.5.0",
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": ">=0.4.0 <0.6.0",
+        "@lanterna-rubra/sdk": ">=0.5.0 <0.7.0",
       },
     },
     "packages/settings": {
       "name": "@lanterna-rubra/recipes-settings",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "devDependencies": {
-        "@lanterna-rubra/sdk": "^0.4.0",
+        "@lanterna-rubra/sdk": "^0.5.0",
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": ">=0.4.0 <0.6.0",
+        "@lanterna-rubra/sdk": ">=0.5.0 <0.7.0",
       },
     },
   },
   "packages": {
-    "@lanterna-rubra/cli": ["@lanterna-rubra/cli@0.4.0", "", { "dependencies": { "@lanterna-rubra/core": "0.4.0", "@lanterna-rubra/declarative": "0.4.0", "@lanterna-rubra/provider-github": "0.4.0", "@lanterna-rubra/sdk": "0.4.0", "@lanterna-rubra/standard-catalog": "0.4.0", "yaml": "^2.9.1" }, "bin": { "lr": "src/bin.ts" } }, "sha512-gc/Nc5hJ9kWb0KCFIl8a1Oy/J0ZD656PIInGuk1lwpgnGfa+C6S/8PyzbFrtdRyOg52HqVgYkwlIGKsf41DQOg=="],
+    "@lanterna-rubra/cli": ["@lanterna-rubra/cli@0.5.0", "", { "dependencies": { "@lanterna-rubra/core": "0.5.0", "@lanterna-rubra/declarative": "0.5.0", "@lanterna-rubra/provider-github": "0.5.0", "@lanterna-rubra/sdk": "0.5.0", "yaml": "^2.9.1" }, "bin": { "lr": "src/bin.ts" } }, "sha512-POjYcthTWnXOgC1jW0Iu7h24yH59Vj7oywK/N0I1VrPOhQ/OFy0ixJkglD584+ymViUmy56bZmOA2fPVfxSwbQ=="],
 
-    "@lanterna-rubra/core": ["@lanterna-rubra/core@0.4.0", "", { "dependencies": { "handlebars": "^4.7.10", "yaml": "^2.9.1" } }, "sha512-rY6q1H6Cv79kMdyTzg6OWoj03xjNNeibbnHsy6MIPvCNX0Twt6LdBgemb3uaDbyIBPg2v9FqYW7ztFXYAY1V4g=="],
+    "@lanterna-rubra/core": ["@lanterna-rubra/core@0.5.0", "", { "dependencies": { "handlebars": "^4.7.10", "yaml": "^2.9.1" } }, "sha512-MGtpTVtdZ/uYW3SFQgdjjX/ll0G772QJZehRO1hQvmmIOAyEKy+WWLzq6g2a/W+Xmwg//40240YTAN/Zr05Zkg=="],
 
-    "@lanterna-rubra/declarative": ["@lanterna-rubra/declarative@0.4.0", "", { "dependencies": { "@lanterna-rubra/core": "0.4.0", "jsonc-parser": "^3.3.1", "yaml": "^2.9.1", "zod": "^4.6.7" } }, "sha512-GU0CasAnNSzkHnN/GKLIeJ/RkBpHS3B2sAgzn5kL/TthP2wvvAoVt1OckW/jRDEk/u1WS18tFgND3AHAay3Kqw=="],
+    "@lanterna-rubra/declarative": ["@lanterna-rubra/declarative@0.5.0", "", { "dependencies": { "@lanterna-rubra/core": "0.5.0", "jsonc-parser": "^3.3.1", "yaml": "^2.9.1", "zod": "^4.6.7" } }, "sha512-S+SJTp1igqIvEnMG4UoI/xmNIbyq9AinUWyZBJrazf9pnMGQWgxI+++ihfTcheScUJZhguUh9lyDESg/C29GkQ=="],
 
-    "@lanterna-rubra/provider-github": ["@lanterna-rubra/provider-github@0.4.0", "", { "dependencies": { "@lanterna-rubra/core": "0.4.0" } }, "sha512-y7bwQO3ERBxQIeFjW/IEO+zcH3c9N7wz+Zzc7d2mkSSwdy1breBDHQSCESexslKxdZhZOvcNszgx+cCsT9JiCg=="],
+    "@lanterna-rubra/provider-github": ["@lanterna-rubra/provider-github@0.5.0", "", { "dependencies": { "@lanterna-rubra/core": "0.5.0" } }, "sha512-3dqA3givVBRN3eiKfsx+Tl/5mcUM5O5Fu+qc+uy24oDi4sDqQIbjN5UHynzPeTEAzmlm7dfDRL2JypnT6bLwfw=="],
 
     "@lanterna-rubra/recipes-contents": ["@lanterna-rubra/recipes-contents@workspace:packages/contents"],
 
@@ -85,9 +85,7 @@
 
     "@lanterna-rubra/recipes-settings": ["@lanterna-rubra/recipes-settings@workspace:packages/settings"],
 
-    "@lanterna-rubra/sdk": ["@lanterna-rubra/sdk@0.4.0", "", { "dependencies": { "@lanterna-rubra/core": "0.4.0", "@lanterna-rubra/declarative": "0.4.0", "zod": "^4.6.7" } }, "sha512-5+XFFCDjqmUvMOIq0dB96dfKUej/clvFntMFWiMhQlPCsvonI5/yBuEI5fMCWd1EFtoX4OZY2qrgKVW83J1ggQ=="],
-
-    "@lanterna-rubra/standard-catalog": ["@lanterna-rubra/standard-catalog@0.4.0", "", { "dependencies": { "@lanterna-rubra/declarative": "0.4.0", "@lanterna-rubra/sdk": "0.4.0" } }, "sha512-BkvB2HQMZrOR1ciFotnKLGhJvruw9iOVfnStRKTO3AjZFR/Sa18EThJeVhlRE6EPkXSu82A3DPV45fyRUbZGLg=="],
+    "@lanterna-rubra/sdk": ["@lanterna-rubra/sdk@0.5.0", "", { "dependencies": { "@lanterna-rubra/core": "0.5.0", "@lanterna-rubra/declarative": "0.5.0", "zod": "^4.6.7" } }, "sha512-t5TRVakpLAkvs75y8kXx8x9qKG8v6smIJN8twGfyUtFAfDjAhL8gAYo22azhIn+2v8ZVEYqQq7EBheuRy3p3XA=="],
 
     "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 

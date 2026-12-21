@@ -3,14 +3,17 @@
  *
  *   - a package is a directory `packages/<subject>` named `@lanterna-rubra/recipes-<subject>`;
  *   - `lr validate` has nothing to say about it, warnings included;
- *   - every recipe is a directory `recipes/<id>/` with its test, and its id begins with `<subject>-`;
+ *   - every recipe is a directory `recipes/<id>/` with its test, and its id does not begin with
+ *     `<subject>-`: a catalog puts the package's namespace before it, and `docs.docs-…` says it twice;
  *   - every template begins with `<subject>-`;
- *   - no id and no template name appears in two packages;
+ *   - no template name appears in two packages, and no id either while the packages still work
+ *     with versions of the engine that have no namespaces;
  *   - `.github/CODEOWNERS` names owners for the package, in a line of its own: `/packages/<subject>/`;
  *   - the tests of every package pass.
  *
- * Ids and template names are one set across every package a control repo names, and a control
- * repo may name any two packages of this library: what the engine refuses there is refused here.
+ * Template names are one set across every package a control repo names, and so are ids for an
+ * engine before 0.6, which the packages' SDK range still takes in. A control repo may name any
+ * two packages of this library: what the engine refuses there is refused here.
  *
  *   bun run library
  *
@@ -91,7 +94,8 @@ for (const subject of subjects) {
 
   for (const recipe of validation.recipes.filter((entry) => entry.origin !== "standard")) {
     claim("ids", recipe.id, subject);
-    if (!recipe.id.startsWith(`${subject}-`)) fail(`recipe ${recipe.id}: its id must begin with ${subject}-`);
+    if (recipe.id === subject || recipe.id.startsWith(`${subject}-`))
+      fail(`recipe ${recipe.id}: its id names the package's subject, which a catalog says already: ${subject}.${recipe.id}`);
     const file = recipe.file ?? "";
     if (!new RegExp(`^recipes/${recipe.id}/recipe\\.(yml|yaml|ts)$`).test(file)) {
       fail(`recipe ${recipe.id}: found in ${file}, expected recipes/${recipe.id}/recipe.yml or recipe.ts`);

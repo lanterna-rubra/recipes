@@ -3,8 +3,9 @@
  * of every package. What is left of the checklist is a reviewer's: whether a recipe is one thing,
  * whether its messages help, whether its defaults are the common practice.
  *
- *   provider-in-id        a recipe that declares one provider names it in its id, and an id that
- *                         names a provider belongs to a recipe that declares that provider alone;
+ *   provider-in-id        a recipe that declares one provider names it in its id or its package
+ *                         does in its subject, and a name that names a provider belongs to a
+ *                         recipe that declares that provider alone;
  *   runtime-dependencies  a package has no dependency at run time but the SDK;
  *   runtime-imports       recipe code imports from the SDK and from files of its own package;
  *   id-version            no part of an id is a version number;
@@ -122,16 +123,17 @@ function testProblems(source: string | undefined, manifest: Manifest): Problem[]
 }
 
 /** What a recipe's own description of itself breaks. */
-function manifestProblems(manifest: Manifest): Problem[] {
+function manifestProblems(manifest: Manifest, subject: string): Problem[] {
   const problems: Problem[] = [];
-  const named = PROVIDERS.filter((provider) => new RegExp(`(^|-)${provider}(-|$)`).test(manifest.id));
+  // The name a catalog gives the recipe is its package's subject and its id: either may name the provider.
+  const named = PROVIDERS.filter((provider) => [subject, manifest.id].some((part) => new RegExp(`(^|-)${provider}(-|$)`).test(part)));
   for (const provider of named) {
     if (manifest.providers.length !== 1 || manifest.providers[0] !== provider)
-      problems.push({ rule: "provider-in-id", message: `its id names ${provider}, and it does not declare providers: [${provider}]` });
+      problems.push({ rule: "provider-in-id", message: `its name names ${provider}, and it does not declare providers: [${provider}]` });
   }
   const [only] = manifest.providers;
   if (manifest.providers.length === 1 && only !== undefined && !named.includes(only))
-    problems.push({ rule: "provider-in-id", message: `it is about ${only} alone, and its id does not say so` });
+    problems.push({ rule: "provider-in-id", message: `it is about ${only} alone, and neither its id nor its package says so` });
 
   const version = manifest.id.split("-").find((part) => /^v?\d+(\.\d+)*$/.test(part));
   if (version !== undefined) problems.push({ rule: "id-version", message: `its id holds a version number, "${version}"` });
@@ -206,7 +208,7 @@ for (const subject of subjects()) {
     }
 
     const problems = [
-      ...manifestProblems(described),
+      ...manifestProblems(described, subject),
       ...own.flatMap((path) => codeProblems(packageDir, path, sources.get(path) ?? "")),
       ...testProblems(sources.get(join(dir, "recipe.test.ts")), described),
     ];
