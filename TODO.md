@@ -48,10 +48,14 @@ the engine lacks → `github-actions`, where the standards matter most → `node
 - [ ] **Versions.** A scaffolded recipe starts at `0.1.0`; the standard catalog starts at
       `1.0.0`. Decide what a recipe here starts at, and how a recipe's major version moves
       its package's.
-- [ ] **Owners.** A `CODEOWNERS` entry per package, and a rule in `scripts/check-library.ts`
-      that every package has one.
-- [ ] **Templates for contributions**: a pull request template that carries the checklist of
-      `CONTRIBUTING.md`, and an issue form "propose a recipe".
+- [x] **Owners.** A `CODEOWNERS` entry per package, and a rule in `scripts/check-library.ts`
+      that every package has one. One owner for every package today; a package gets owners of
+      its own by changing its line.
+- [x] **The checklist as a check.** `scripts/check-checklist.ts` holds every recipe to the
+      rules of `CONTRIBUTING.md` that a program can decide, by name, and a recipe that breaks
+      one says why in a comment. What is left is a reviewer's.
+- [ ] **Templates for contributions**: a pull request template that carries what is left of the
+      checklist for a reviewer, and an issue form "propose a recipe".
 - [ ] **A package from the registry, end to end**: a control repo installs a published package,
       names it, applies one recipe by policy, and a server evaluates with it. Owed in the main
       roadmap; this library's first release is the occasion.

@@ -6,6 +6,8 @@ import { detectMonorepo, type Monorepo } from "./detect.ts";
  * A detection: it says what a repository is, not whether it complies. It applies to monorepos
  * and passes in every one of them, carrying what it found to the recipes that depend on it;
  * those are `not_applicable` everywhere else. No policy needs to name it.
+ *
+ * checklist: allow test-fail — a detection has no failing result: it passes with what it found, or does not apply
  */
 export default defineRecipe({
   id: "monorepo-detected",

@@ -16,8 +16,9 @@ env:
   BUN_VERSION: "1.5.0"
 
 jobs:
-  # Types, formatting, and in every package: `lr validate`, the library's own rules and the
-  # recipes' tests. Recipes run where the server does, on Linux.
+  # Types, formatting, and in every package: `lr validate`, the library's own rules — owners
+  # in CODEOWNERS among them — the recipes' tests, and the review checklist of CONTRIBUTING.md
+  # as far as a program can decide it. Recipes run where the server does, on Linux.
   check:
     name: Check
     runs-on: ubuntu-latest

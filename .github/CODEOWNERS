@@ -1,0 +1,12 @@
+# Who reviews a change, by what it touches. Where several lines match a file, the last one wins.
+# `bun run check` fails when a package under packages/ has no line of its own here.
+
+# What no line below names: the workflows, the scripts, the release configuration, the guides.
+*                       @ziv
+
+# The packages, by subject.
+/packages/contents/     @ziv
+/packages/docs/         @ziv
+/packages/monorepo/     @ziv
+/packages/ownership/    @ziv
+/packages/settings/     @ziv
