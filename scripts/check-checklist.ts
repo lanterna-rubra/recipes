@@ -13,7 +13,9 @@
  *   deterministic         recipe code reads no wall clock, no randomness, no environment, and
  *                         reaches for no network or file but through `ctx`;
  *   test-pass, test-fail  the recipe's test has a case that passes and a case that fails;
- *   test-not-applicable   and, when the recipe says what it applies to, a case that is `not_applicable`.
+ *   test-not-applicable   and, when the recipe says what it applies to, a case that is `not_applicable`;
+ *   maturity              a recipe that is not yet stable says so with the tag `experimental`, and
+ *                         in no other way: a recipe without the tag is stable.
  *
  * A recipe that has a reason to break one of these says so where a reviewer will read it, in a
  * comment in one of its own files:
@@ -24,11 +26,10 @@
  *
  *   bun run checklist
  */
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
-const root = resolve(import.meta.dir, "..");
-const packagesDir = join(root, "packages");
+import { EXPERIMENTAL, isFields, list, type Manifest, manifestOf, packagesDir, recipesOf, subjects } from "./manifests.ts";
 
 const RULES = [
   "provider-in-id",
@@ -41,6 +42,7 @@ const RULES = [
   "test-pass",
   "test-fail",
   "test-not-applicable",
+  "maturity",
 ] as const;
 type Rule = (typeof RULES)[number];
 
@@ -51,6 +53,8 @@ const SDK_IMPORTS = new Set(["@lanterna-rubra/sdk", "@lanterna-rubra/sdk/parsers
 const SDK = "@lanterna-rubra/sdk";
 /** What recipe code may use of the runtime: parsers, which answer the same for the same text. */
 const BUN_ALLOWED = new Set(["JSONC", "TOML", "YAML", "semver"]);
+/** Other words for how settled a recipe is. One word says it, so that the index and a policy's author read one thing. */
+const OTHER_MATURITY = /^(stable|unstable|alpha|beta|preview|draft|wip|incubating|experiment|experimental[-_ ]?.+|.+[-_ ]experimental)$/i;
 
 /** What makes a result depend on more than the repository and the parameters, as it reads once comments and types are gone. */
 const NOT_DETERMINISTIC: [RegExp, string][] = [
@@ -68,62 +72,6 @@ const NOT_DETERMINISTIC: [RegExp, string][] = [
 interface Problem {
   rule: Rule;
   message: string;
-}
-
-interface Manifest {
-  id: string;
-  title: string;
-  description: string;
-  providers: string[];
-  /** Whether the recipe says which repositories it is about. */
-  appliesTo: boolean;
-  /** The parameters that have no default, by name. */
-  withoutDefault: string[];
-}
-
-const isFields = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
-const text = (value: unknown): string => (typeof value === "string" ? value.trim() : "");
-const list = (value: unknown): string[] => (Array.isArray(value) ? value.filter((entry) => typeof entry === "string") : []);
-const directories = (dir: string): string[] =>
-  readdirSync(dir)
-    .filter((entry) => statSync(join(dir, entry)).isDirectory())
-    .sort();
-
-/** What a declarative recipe says of itself. */
-async function declarative(file: string): Promise<Manifest> {
-  const parsed: unknown = Bun.YAML.parse(await Bun.file(file).text());
-  const metadata = isFields(parsed) && isFields(parsed.metadata) ? parsed.metadata : {};
-  const spec = isFields(parsed) && isFields(parsed.spec) ? parsed.spec : {};
-  const params = isFields(spec.params) ? spec.params : {};
-  return {
-    id: text(metadata.id),
-    title: text(metadata.title),
-    description: text(metadata.description),
-    providers: list(spec.providers),
-    appliesTo: spec.appliesTo !== undefined,
-    withoutDefault: Object.keys(params).filter((name) => !isFields(params[name]) || params[name].default === undefined),
-  };
-}
-
-/** What a code recipe says of itself: the recipe its module exports, as the engine loads it. */
-async function coded(file: string): Promise<Manifest> {
-  const module: unknown = await import(file);
-  const recipe = isFields(module) && isFields(module.default) ? module.default : {};
-  // The parameters are a Zod object. One that accepts nothing and answers with a value has a default.
-  const shape = isFields(recipe.params) && isFields(recipe.params.shape) ? recipe.params.shape : {};
-  const withoutDefault = Object.keys(shape).filter((name) => {
-    const schema = shape[name] as { safeParse?: (value: unknown) => { success: boolean; data?: unknown } };
-    const parsed = schema.safeParse?.(undefined);
-    return parsed === undefined || !parsed.success || parsed.data === undefined;
-  });
-  return {
-    id: text(recipe.id),
-    title: text(recipe.title),
-    description: text(recipe.description),
-    providers: list(recipe.providers),
-    appliesTo: recipe.appliesTo !== undefined,
-    withoutDefault,
-  };
 }
 
 /** The code a recipe runs: TypeScript that is neither a test nor a fixture. */
@@ -192,6 +140,14 @@ function manifestProblems(manifest: Manifest): Problem[] {
   else if (manifest.description === manifest.title) problems.push({ rule: "description", message: "its description is its title again" });
 
   for (const name of manifest.withoutDefault) problems.push({ rule: "param-default", message: `its parameter ${name} has no default` });
+
+  for (const tag of manifest.tags) {
+    if (tag !== EXPERIMENTAL && (tag.toLowerCase() === EXPERIMENTAL || OTHER_MATURITY.test(tag)))
+      problems.push({
+        rule: "maturity",
+        message: `its tag "${tag}" says how settled it is in a way of its own: a recipe that is not yet stable has the tag ${EXPERIMENTAL}, and a stable one has none`,
+      });
+  }
   return problems;
 }
 
@@ -214,7 +170,7 @@ const failures: string[] = [];
 const allowedNotes: string[] = [];
 let count = 0;
 
-for (const subject of existsSync(packagesDir) ? directories(packagesDir) : []) {
+for (const subject of subjects()) {
   const packageDir = join(packagesDir, subject);
 
   // The package: nothing is installed beside it at run time but the SDK.
@@ -227,21 +183,17 @@ for (const subject of existsSync(packagesDir) ? directories(packagesDir) : []) {
   for (const peer of peers.filter((name) => name !== SDK))
     failures.push(`${subject}: package.json asks for ${peer} beside ${SDK} [runtime-dependencies]`);
 
-  const recipesDir = join(packageDir, "recipes");
-  const recipeDirs = existsSync(recipesDir) ? directories(recipesDir) : [];
+  const recipes = recipesOf(subject);
+  const recipeDirs = recipes.map((recipe) => recipe.id);
   const code = codeFiles(packageDir);
 
-  for (const id of recipeDirs) {
-    const dir = join(recipesDir, id);
+  for (const { id, dir, file } of recipes) {
     const fail = (message: string) => failures.push(`${subject}: ${id}: ${message}`);
-    const file = ["recipe.yml", "recipe.yaml", "recipe.ts"].map((name) => join(dir, name)).find((path) => existsSync(path));
-    // A directory without a recipe is `bun run library`'s to report.
-    if (file === undefined) continue;
     count++;
 
     let described: Manifest;
     try {
-      described = file.endsWith(".ts") ? await coded(file) : await declarative(file);
+      described = await manifestOf(file);
     } catch (error) {
       fail(`could not be read: ${error instanceof Error ? error.message : String(error)}`);
       continue;

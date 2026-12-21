@@ -18,7 +18,8 @@ env:
 jobs:
   # Types, formatting, and in every package: `lr validate`, the library's own rules — owners
   # in CODEOWNERS among them — the recipes' tests, and the review checklist of CONTRIBUTING.md
-  # as far as a program can decide it. Recipes run where the server does, on Linux.
+  # as far as a program can decide it; and that RECIPES.md, the index, is what the recipes say.
+  # Recipes run where the server does, on Linux.
   check:
     name: Check
     runs-on: ubuntu-latest
