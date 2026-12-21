@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/lanterna-rubra/recipes/compare/recipes-monorepo-v0.1.1...recipes-monorepo-v0.1.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **monorepo:** comments of a pom.xml are taken out in one pass ([#8](https://github.com/lanterna-rubra/recipes/issues/8)) ([95d94ec](https://github.com/lanterna-rubra/recipes/commit/95d94ec625e8665c3dd298d27570794403e81566))
+
 ## [0.1.1](https://github.com/lanterna-rubra/recipes/compare/recipes-monorepo-v0.1.0...recipes-monorepo-v0.1.1) (2026-12-20)
 
 
