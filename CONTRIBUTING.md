@@ -6,20 +6,21 @@ A recipe belongs in this library when many organizations would want it and none 
 change its code: what differs between them is a parameter. A rule of one organization belongs
 in that organization's control repo.
 
-A recipe that nearly every organization wants, about any repository at all, may belong in the
-product's standard catalog instead.
-
 ## Where it goes
 
 A package per subject, `packages/<subject>`, published as `@lanterna-rubra/recipes-<subject>`.
 A recipe is a directory of its own with its test and its fixtures:
 
 ```
-packages/<subject>/recipes/<subject>-<what-is-true>/
+packages/<subject>/recipes/<what-is-true>/
 ├── recipe.yml        or recipe.ts
 ├── recipe.test.ts
 └── fixtures/
 ```
+
+The id says what is true, and nothing of the package: in a catalog a recipe goes by its
+package's namespace — the subject — a dot, and its id, `docs.readme-exists`. Inside the
+package, in `dependsOn`, in `ctx.dep` and in tests, a recipe is named by its id alone.
 
 A new subject is a new package: `lr init packages/<subject> --package --name @lanterna-rubra/recipes-<subject>`.
 
@@ -27,9 +28,11 @@ A new subject is a new package: `lr init packages/<subject> --package --name @la
 
 Checked by `bun run check`, on every pull request:
 
-- The recipe's id, and the name of every template, begins with the package's subject. Ids and
-  template names are one set across every package a control repo names.
-- No id and no template name appears in two packages.
+- A recipe's id does not begin with the package's subject: the namespace says it already.
+- The name of every template begins with the package's subject, and no template name appears
+  in two packages: templates are one set of names across every package a control repo names.
+- No id appears in two packages either, for as long as the packages work with versions of the
+  engine before 0.6, which have no namespaces.
 - A recipe is `recipes/<id>/recipe.yml` or `recipe.ts`, with a `recipe.test.ts` beside it.
 - `lr validate` reports nothing in the package, warnings included.
 - The tests pass, and the code is formatted (`bun run format`).
@@ -43,7 +46,7 @@ name, which the check prints beside what it found:
 
 | Rule | What is checked |
 |---|---|
-| `provider-in-id` | A recipe that declares one provider in `providers` names it in its id — `github-…`, in the `github` package — and an id that names a provider belongs to a recipe that declares that provider alone. |
+| `provider-in-id` | A recipe that declares one provider in `providers` names it in its id, or its package does in its subject — `github.…`, or `settings.github-…` — and a name that names a provider belongs to a recipe that declares that provider alone. |
 | `runtime-dependencies` | A package has no `dependencies`, and asks for no peer but `@lanterna-rubra/sdk`. |
 | `runtime-imports` | Recipe code imports from `@lanterna-rubra/sdk`, from `@lanterna-rubra/sdk/parsers` and from files of its own package. Tests may import the test helpers. |
 | `id-version` | No part of an id is a version number: `v2`, `3`, `1.2`. |
@@ -72,8 +75,8 @@ Checked by a reviewer — what is left of the checklist, and what the rules abov
   says so in a comment that begins `TODO(providers):`.
 - **Declarative unless the rule needs logic.** A declarative recipe runs no code of its own, and
   a reviewer should not have to read TypeScript to learn that a file must exist.
-- **An id that reads as a statement**: the subject, then what is true — `docker-base-image-pinned`.
-  No organization names.
+- **An id that reads as a statement** of what is true — `base-image-pinned`, in the package
+  `docker`. No organization names.
 - **A title that says what must be true**, and a description that says why it matters to someone
   who has never heard of the rule.
 - **A failure message that tells the owner what to do**, with evidence that points at files and

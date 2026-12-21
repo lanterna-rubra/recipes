@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/lanterna-rubra/lanterna-rubra/main/packages/declarative/schema/recipe.schema.json
+apiVersion: lanterna-rubra/v1
+kind: Recipe
+metadata:
+  id: contributing-exists
+  version: 0.1.0
+  title: "Repository has a contributing guide"
+  description: >-
+    A contributing guide tells someone who wants to change the repository how to propose the
+    change, how to build and test it, and what a reviewer will ask for. GitHub links to it from
+    every new issue and pull request. It is looked for in the repository root, .github/ and
+    docs/.
+  severity: low
+  category: documentation
+  tags: [community]
+spec:
+  check:
+    fileExists: "{,.github/,docs/}{CONTRIBUTING,Contributing,contributing}{,.md,.rst,.txt}"
+  failureMessage: >-
+    No contributing guide found (looked for CONTRIBUTING.md in the repository root, .github/
+    and docs/). Add one that says how a change is proposed, built, tested and reviewed.
+  fix:
+    title: Add a contributing guide
+    body: |-
+      This repository has no contributing guide.
+
+      This pull request adds a starter `CONTRIBUTING.md`. Please replace the placeholders before
+      merging: where questions go, how the project is built and tested, and who reviews.
+    createFile:
+      path: CONTRIBUTING.md
+      template: docs-contributing.md.hbs

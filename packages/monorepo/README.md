@@ -29,13 +29,14 @@ catalog:
 
 ```bash
 bun install                                   # once: installs the recipe SDK
-lr recipe new monorepo-something-holds --yaml   # scaffold a recipe (omit --yaml for TypeScript)
+lr recipe new something-holds --yaml            # scaffold a recipe (omit --yaml for TypeScript)
 lr test                                       # run every recipe's tests
 lr validate                                   # check the recipes and the package
 lr run --repo ../some-checkout                # evaluate a repository on this machine with these recipes
 lr fix --repo ../some-checkout --recipe <id>  # show the fix a recipe proposes
 ```
 
-Recipe ids and template names are shared by every package a control repo names, so begin each
-with what this package is about. A change that can turn a passing repository into a failing
+In a catalog a recipe goes by this package's namespace and its id, `monorepo.<id>`, so an id says
+what is true and nothing of the package. Template names are shared by every package a control
+repo names, so each begins with `monorepo-`. A change that can turn a passing repository into a failing
 one is a major version of the recipe, and of the package.

@@ -25,8 +25,8 @@ recipes by policy. Nothing of a package applies until a policy says so.
 Every recipe is listed in [RECIPES.md](RECIPES.md): what must be true, its severity and
 category, whether it has a fix, and whether it is stable or still experimental.
 
-Every recipe of the product's own standard catalog has its counterpart here, most of them
-wider. A recipe names a provider in its id only when it is about that provider alone; none of
+The product ships no recipes of its own: the fourteen it had before 0.5 have their
+counterparts here, most of them wider. A recipe names a provider in its id only when it is about that provider alone; none of
 these is.
 
 ## Layout
@@ -34,7 +34,7 @@ these is.
 ```
 packages/<subject>/            one package: @lanterna-rubra/recipes-<subject>
 ├── package.json               "lanterna-rubra": { "kind": "recipes" } marks it for lr
-├── recipes/<id>/              one directory per recipe; the id begins with <subject>-
+├── recipes/<id>/              one directory per recipe; in a catalog it is <subject>.<id>
 │   ├── recipe.yml | recipe.ts
 │   ├── recipe.test.ts
 │   └── fixtures/
