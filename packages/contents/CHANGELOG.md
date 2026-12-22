@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/lanterna-rubra/recipes/compare/recipes-contents-v0.2.0...recipes-contents-v0.3.0) (2026-12-22)
+
+
+### Features
+
+* every recipe is decided for azure devops, beside github ([#14](https://github.com/lanterna-rubra/recipes/issues/14)) ([e28474d](https://github.com/lanterna-rubra/recipes/commit/e28474df97ef01df092a5d20f37db803fe706a70))
+
 ## [0.2.0](https://github.com/lanterna-rubra/recipes/compare/recipes-contents-v0.1.1...recipes-contents-v0.2.0) (2026-12-21)
 
 
