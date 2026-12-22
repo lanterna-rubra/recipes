@@ -1,6 +1,6 @@
 {
   "name": "@lanterna-rubra/recipes-monorepo",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Lanterna Rubra recipes about repositories that hold several packages",
   "license": "MIT",
   "repository": {
