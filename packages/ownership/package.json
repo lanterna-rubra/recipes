@@ -1,6 +1,6 @@
 {
   "name": "@lanterna-rubra/recipes-ownership",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Lanterna Rubra recipes about who owns the code of a repository",
   "license": "MIT",
   "repository": {
