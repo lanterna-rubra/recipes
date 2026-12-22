@@ -6,6 +6,16 @@ const repo = { name: "billing-api", fullName: "acme/billing-api" };
 const now = new Date("2027-03-01T00:00:00Z");
 
 testRecipe(recipe, {
+  "the same at Azure DevOps": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { LICENSE: "MIT" },
+    expect: "pass",
+  },
+  "and fails there without one": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    files: { "README.md": "# x" },
+    expect: "fail",
+  },
   "passes with LICENSE": { files: { LICENSE: "MIT" }, expect: "pass", data: { paths: ["LICENSE"] } },
   "passes with LICENSE.md": { files: { "LICENSE.md": "MIT" }, expect: "pass" },
   "passes with the British spelling": { files: { "LICENCE.txt": "MIT" }, expect: "pass" },

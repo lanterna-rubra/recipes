@@ -8,7 +8,7 @@ const DAY_MS = 86_400_000;
  */
 export default defineRecipe({
   id: "recently-active",
-  version: "0.1.0",
+  version: "0.1.1",
   title: "Repository has recent activity",
   description:
     "A repository with no push for a long time is either finished, and should be archived so that it stops being " +
@@ -17,15 +17,15 @@ export default defineRecipe({
   category: "lifecycle",
   // The result depends on today's date as much as on the repository, so it is re-evaluated daily.
   inputs: ["settings", "clock"],
+  // Azure DevOps does not say, with a repository, when it was last pushed to, and the snapshot
+  // leaves it out there: nothing can be said of such a repository, so the recipe does not apply.
+  // checklist: allow provider-in-id — the rule is not GitHub's own: one provider does not report the last push, and another name would break every policy that names this one
+  providers: ["github"],
   params: z.object({
     maxAgeDays: z.number().int().positive().default(365).describe("Days without a push after which a repository counts as inactive."),
   }),
 
   async check(ctx) {
-    // TODO(providers): the snapshot names no provider. When another provider is added, see what
-    // it gives as `lastPushAt`: the last push to any branch, as on GitHub. Azure DevOps has no
-    // such field on a repository — it has to be taken from the list of pushes — and a provider
-    // that leaves it out fails this recipe in every repository.
     const { lastPushAt } = await ctx.settings.get();
     if (lastPushAt === undefined) {
       return fail({ message: "The provider reports no push to this repository at all.", evidence: [] });

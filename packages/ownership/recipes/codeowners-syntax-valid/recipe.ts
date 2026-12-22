@@ -6,7 +6,7 @@ const CATCH_ALL = new Set(["*", "**", "/**", "**/*"]);
 
 export default defineRecipe({
   id: "codeowners-syntax-valid",
-  version: "0.1.0",
+  version: "0.1.1",
   title: "CODEOWNERS file is well-formed",
   description:
     "Every line of CODEOWNERS is a path pattern followed by owners written as @user, @org/team or an " +
@@ -15,6 +15,8 @@ export default defineRecipe({
   severity: "medium",
   category: "ownership",
   dependsOn: ["codeowners-exists"],
+  // checklist: allow provider-in-id — CODEOWNERS is not GitHub's alone — other providers read one too — but Azure DevOps has none, and another name would break every policy that names this one
+  providers: ["github"],
 
   params: z.object({
     requireCatchAll: z
@@ -25,9 +27,9 @@ export default defineRecipe({
 
   async check(ctx) {
     const { path } = ctx.dep<{ path: string }>("codeowners-exists").data;
-    // TODO(providers): the parser reads GitHub's syntax. When another provider is added, read
-    // its own: GitLab has sections (`[Docs] @team`, `^[Optional]`) and owners by role, which
-    // would be reported here as malformed lines.
+    // The parser reads GitHub's syntax. Another provider's has to be read as its own: GitLab
+    // has sections (`[Docs] @team`, `^[Optional]`) and owners by role, which would be reported
+    // here as malformed lines.
     const { entries, problems } = parseCodeowners(await ctx.files.read(path));
 
     if (problems.length > 0) {

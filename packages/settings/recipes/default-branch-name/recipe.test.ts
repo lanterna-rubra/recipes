@@ -2,7 +2,34 @@ import { testRecipe } from "@lanterna-rubra/sdk/testing";
 
 import recipe from "./recipe.ts";
 
+/** A repository's settings as the Azure DevOps provider presents them: what the service has no counterpart for is absent. */
+const AZURE_DEVOPS_SETTINGS = {
+  visibility: "private",
+  merge: { allowMergeCommit: true, allowSquash: true, allowRebase: true },
+  defaultBranch: {
+    name: "main",
+    protected: false,
+    requiresPullRequest: false,
+    requiredApprovals: 0,
+    requiresStatusChecks: false,
+    requiredStatusChecks: [],
+    requiresLinearHistory: false,
+  },
+};
+
 testRecipe(recipe, {
+  "the same at Azure DevOps, whose snapshot holds the bare name": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    settings: AZURE_DEVOPS_SETTINGS,
+    expect: "pass",
+    data: { name: "main" },
+  },
+  "and fails there for another name": {
+    repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+    settings: { ...AZURE_DEVOPS_SETTINGS, defaultBranch: { ...AZURE_DEVOPS_SETTINGS.defaultBranch, name: "develop" } },
+    expect: "fail",
+    message: /^The default branch is named "develop", not "main"\./,
+  },
   "passes for main": { settings: { defaultBranch: { name: "main" } }, expect: "pass", data: { name: "main" } },
   "fails for master": {
     settings: { defaultBranch: { name: "master" } },

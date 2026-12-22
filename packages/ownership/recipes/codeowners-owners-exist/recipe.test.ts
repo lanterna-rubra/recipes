@@ -10,6 +10,12 @@ const org = { members: ["alice", "bob"], teams: { platform: ["alice"], payments:
 testRecipe(
   recipe,
   {
+    "Azure DevOps reads no CODEOWNERS file: it does not apply there": {
+      repo: { provider: "azure-devops", name: "billing-api", fullName: "Payments/billing-api" },
+      files: { CODEOWNERS: "* @mallory\n" },
+      expect: "not_applicable",
+      org,
+    },
     "passes when every owner is a member or a team": {
       files: { CODEOWNERS: "*       @alice @acme/platform\n/pay/   @Bob @acme/payments\n" },
       expect: "pass",

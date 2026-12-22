@@ -18,7 +18,7 @@ the engine lacks → `github-actions`, where the standards matter most → `node
 - [x] **Release 0.4.0 of the tools.** `@lanterna-rubra/cli` 0.4.0 is a dev dependency here, and
       `bun run library` uses it. Its `lr validate` fails on a package without `templates/`,
       which is why `packages/monorepo/templates/` holds a `.gitkeep`.
-- [x] **The SDK range.** Packages here ask for `@lanterna-rubra/sdk` `>=0.5.0 <0.7.0`. 0.4
+- [x] **The SDK range.** Packages here ask for `@lanterna-rubra/sdk` `>=0.5.0 <0.8.0`. 0.4
       had recipes of its own, and refuses a package that uses one of their ids —
       `readme-exists`, `codeowners-exists` — which several ids here are since they lost their
       subject. The engine refuses a package whose range leaves its own version out: the upper
@@ -28,11 +28,16 @@ the engine lacks → `github-actions`, where the standards matter most → `node
       has its counterpart here: three in `docs`, three in `ownership`, five in `settings`,
       three in `contents`. Since 0.5 the product is the engine and every standard is a
       package: `lr init` names four packages of this library.
-- [ ] **Recipes and providers.** A recipe that is about one provider alone names it in its id,
-      or its package does in its subject (`github.…`), and declares `providers`; none is yet.
-      A recipe that is about every provider carries a `TODO(providers)` in its code where another provider will need
-      something — places of a file, a syntax, a field of the settings snapshot. When the
-      engine learns a provider, `grep -rn "TODO(providers)" packages` is the list of work.
+- [x] **Recipes and providers.** The engine reads Azure DevOps from 0.7, and every recipe
+      here is decided: fourteen are evaluated at either provider and tested with a repository
+      of each; six have nothing to read at Azure DevOps — a description, the time of the last
+      push, a CODEOWNERS file, templates of issues — declare `providers: [github]`, and are
+      `not_applicable` there. Their ids name no provider: the rules are not GitHub's own, and
+      each says so with an allowance of `provider-in-id`. No `TODO(providers)` is left.
+- [ ] **What Azure DevOps has in its own way.** Reviewers by path are a branch policy there,
+      not a file: a recipe over the *required reviewers* policy would be `ownership`'s
+      counterpart to CODEOWNERS. `settings.recently-active` waits for the provider to report
+      the last push.
 - [ ] **The repository on GitHub**: `lanterna-rubra/recipes`, public. First commit, first push.
 - [x] **CI**: `bun run check` on Linux, on every pull request and on `main`.
 - [x] **Publishing.** A version per package, kept by release-please from the commits; a tag

@@ -12,6 +12,8 @@ import { EXPERIMENTAL, manifestOf, packagesDir, recipesOf, root, subjects } from
 
 const FILE = "RECIPES.md";
 const SEVERITIES = ["critical", "high", "medium", "low"];
+/** A provider as people write it. */
+const PROVIDER_NAMES: Record<string, string> = { github: "GitHub", "azure-devops": "Azure DevOps" };
 
 /** Text as a cell of a table holds it: on one line, with no bar that would end the cell. */
 const cell = (value: string): string => value.replace(/\s+/g, " ").replaceAll("|", "\\|").trim();
@@ -48,7 +50,9 @@ for (const subject of subjects()) {
     rows.push(
       `| [\`${said.id}\`](packages/${subject}/recipes/${recipe.id}) | ${cell(said.title)} | ${said.severity} | ${cell(said.category) || "—"} | ${
         tags.length > 0 ? cell(tags.join(", ")) : "—"
-      } | ${said.fix ? "yes" : "—"} | ${isExperimental ? EXPERIMENTAL : "stable"} |`,
+      } | ${said.providers.length === 0 ? "any" : cell(said.providers.map((provider) => PROVIDER_NAMES[provider] ?? provider).join(", "))} | ${
+        said.fix ? "yes" : "—"
+      } | ${isExperimental ? EXPERIMENTAL : "stable"} |`,
     );
   }
   total += rows.length;
@@ -60,8 +64,8 @@ for (const subject of subjects()) {
       "",
       `[\`${name}\`](packages/${subject}) — ${aboutOf(manifest.description)}.`,
       "",
-      "| Recipe | What must be true | Severity | Category | Tags | Fix | Maturity |",
-      "|---|---|---|---|---|---|---|",
+      "| Recipe | What must be true | Severity | Category | Tags | Providers | Fix | Maturity |",
+      "|---|---|---|---|---|---|---|---|",
       ...rows,
     ].join("\n"),
   );
@@ -76,9 +80,13 @@ const document = `${[
     experimental === 0 ? "" : `, ${experimental} of them experimental`
   }.`,
   "",
-  "A row is what the recipe says of itself: its title, its severity, its category and tags, and",
-  "whether it has a fix. Its directory holds the rest — the description, the parameters and the",
-  "tests.",
+  "A row is what the recipe says of itself: its title, its severity, its category and tags, the",
+  "providers it is for, and whether it has a fix. Its directory holds the rest — the description,",
+  "the parameters and the tests.",
+  "",
+  "**Providers.** *any*: the recipe is evaluated wherever the repository is. A recipe that names",
+  "providers is `not_applicable` in a repository of another: that provider has nothing for it to",
+  "read — a repository at Azure DevOps has no description of its own and no CODEOWNERS file.",
   "",
   "**The name a policy writes.** In a catalog a recipe goes by its package's namespace, a dot, and",
   "its id: `docs.readme-exists`. The namespace is the name of the package without its scope and",

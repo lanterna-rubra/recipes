@@ -27,7 +27,9 @@ category, whether it has a fix, and whether it is stable or still experimental.
 
 The product ships no recipes of its own: the fourteen it had before 0.5 have their
 counterparts here, most of them wider. A recipe names a provider in its id only when it is about that provider alone; none of
-these is.
+these is. Most are evaluated wherever a repository is, on GitHub or at Azure DevOps, and read what each
+provider has; a few have nothing to read at one of them, declare the other in `providers`, and are
+`not_applicable` there. The index says which.
 
 ## Layout
 

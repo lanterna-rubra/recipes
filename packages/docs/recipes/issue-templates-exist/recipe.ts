@@ -14,7 +14,7 @@ export interface IssueTemplates {
 
 export default defineRecipe({
   id: "issue-templates-exist",
-  version: "0.1.0",
+  version: "0.1.1",
   title: "Issues start from templates",
   description:
     "An issue template asks for what is needed to act on a report — what happened, what was expected, how to " +
@@ -23,6 +23,10 @@ export default defineRecipe({
   severity: "low",
   category: "documentation",
   tags: ["community"],
+  // Issues at Azure DevOps are work items, and their templates are kept in the project, not in
+  // the repository: there is no file to look for there.
+  // checklist: allow provider-in-id — templates of issues in a repository are not GitHub's alone, but Azure DevOps keeps none there, and another name would break every policy that names this one
+  providers: ["github"],
 
   async check(ctx) {
     const found = await ctx.files.glob([`${DIRECTORY}/*.{md,yml,yaml}`, SINGLE]);

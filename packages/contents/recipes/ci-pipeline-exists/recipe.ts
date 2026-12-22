@@ -2,18 +2,27 @@ import { defineRecipe, fail, pass, z } from "@lanterna-rubra/sdk";
 
 /**
  * The CI systems that are recognized, each by the files in which a pipeline of its is defined.
- * A system is not a provider: a repository on GitHub may well be built by Jenkins.
+ * A system is not a provider: a repository on GitHub may well be built by Jenkins, and so may
+ * one at Azure DevOps.
  *
- * TODO(providers): this reads the repository's files, on any provider. When Azure DevOps is
- * added: a pipeline there may be defined in the service and not in the repository (a classic
- * pipeline, or a YAML file in another repository), which this recipe cannot see — it would
- * need the pipelines of the project from the provider.
+ * What is read is the repository's files, on any provider. Azure Pipelines names no place for
+ * a pipeline's file — the pipeline says where its file is — so the places here are the ones
+ * its own documentation and its users write them in. A pipeline that is defined in the service
+ * and not in the repository (a classic pipeline, or a file in another repository) is not seen:
+ * such a repository fails, and an exemption says why.
  */
 export const CI_SYSTEMS = {
   "github-actions": { name: "GitHub Actions", files: [".github/workflows/*.{yml,yaml}"] },
   "azure-pipelines": {
     name: "Azure Pipelines",
-    files: ["azure-pipelines.{yml,yaml}", ".azure-pipelines/*.{yml,yaml}", ".azuredevops/**/*.{yml,yaml}"],
+    files: [
+      "azure-pipelines*.{yml,yaml}",
+      ".azure-pipelines/**/*.{yml,yaml}",
+      "azure-pipelines/**/*.{yml,yaml}",
+      ".pipelines/**/*.{yml,yaml}",
+      ".azuredevops/**/*.{yml,yaml}",
+      ".vsts-ci.{yml,yaml}",
+    ],
   },
   "gitlab-ci": { name: "GitLab CI", files: [".gitlab-ci.{yml,yaml}"] },
   "bitbucket-pipelines": { name: "Bitbucket Pipelines", files: ["bitbucket-pipelines.yml"] },
@@ -38,7 +47,7 @@ export interface CiPipelines {
 
 export default defineRecipe({
   id: "ci-pipeline-exists",
-  version: "0.1.0",
+  version: "0.2.0",
   title: "Repository has a CI pipeline",
   description:
     "A pipeline definition in the repository means changes are built and tested automatically. " +

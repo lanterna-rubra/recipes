@@ -3,24 +3,25 @@ apiVersion: lanterna-rubra/v1
 kind: Recipe
 metadata:
   id: default-branch-protected
-  version: 0.1.0
+  version: 0.1.1
   title: "Default branch is protected"
   description: >-
     An unprotected default branch can be rewritten or deleted by anyone with write access, and
     changes can reach it without review. Protection is what makes every other rule about the
     branch enforceable. A branch counts as protected when pull requests are required to change
-    it, or when force pushes and deletion are refused.
+    it, or when force pushes and deletion are refused. At Azure DevOps that is a branch policy
+    that blocks: with one, nothing reaches the branch but through a pull request.
   severity: high
   category: branch-protection
 spec:
-  # TODO(providers): read from the settings snapshot, which names no provider. On GitHub the
-  # field is filled from classic branch protection and from rulesets. When another provider is
-  # added, see that it fills `defaultBranch.protected` (Azure DevOps: branch policies; GitLab:
-  # protected branches) — a provider that leaves it out fails this recipe in every repository.
+  # Read from the settings snapshot, which every provider fills: GitHub from classic branch
+  # protection and from rulesets, Azure DevOps from the branch policies that are enabled, block,
+  # and apply to the default branch.
   check:
     setting:
       path: defaultBranch.protected
       equals: true
   failureMessage: >-
-    The default branch is not protected. Add a branch protection rule or a ruleset that
-    requires pull requests, or at least blocks force pushes and deletion.
+    The default branch is not protected. On GitHub, add a branch protection rule or a ruleset
+    that requires pull requests, or at least blocks force pushes and deletion. At Azure DevOps,
+    add a branch policy that blocks — a minimum number of reviewers is the usual one.

@@ -4,9 +4,13 @@
 
 Every recipe of the library: 20 recipes in 5 packages.
 
-A row is what the recipe says of itself: its title, its severity, its category and tags, and
-whether it has a fix. Its directory holds the rest — the description, the parameters and the
-tests.
+A row is what the recipe says of itself: its title, its severity, its category and tags, the
+providers it is for, and whether it has a fix. Its directory holds the rest — the description,
+the parameters and the tests.
+
+**Providers.** *any*: the recipe is evaluated wherever the repository is. A recipe that names
+providers is `not_applicable` in a repository of another: that provider has nothing for it to
+read — a repository at Azure DevOps has no description of its own and no CODEOWNERS file.
 
 **The name a policy writes.** In a catalog a recipe goes by its package's namespace, a dot, and
 its id: `docs.readme-exists`. The namespace is the name of the package without its scope and
@@ -31,53 +35,53 @@ change in any release, so apply it as `advisory`. What makes a recipe one or the
 
 [`@lanterna-rubra/recipes-contents`](packages/contents) — What a repository should and should not hold.
 
-| Recipe | What must be true | Severity | Category | Tags | Fix | Maturity |
-|---|---|---|---|---|---|---|
-| [`ci-pipeline-exists`](packages/contents/recipes/ci-pipeline-exists) | Repository has a CI pipeline | high | ci | — | — | stable |
-| [`gitignore-exists`](packages/contents/recipes/gitignore-exists) | Repository has a .gitignore | low | contents | — | yes | stable |
-| [`no-large-files`](packages/contents/recipes/no-large-files) | Repository contains no large files | low | contents | — | — | stable |
+| Recipe | What must be true | Severity | Category | Tags | Providers | Fix | Maturity |
+|---|---|---|---|---|---|---|---|
+| [`ci-pipeline-exists`](packages/contents/recipes/ci-pipeline-exists) | Repository has a CI pipeline | high | ci | — | any | — | stable |
+| [`gitignore-exists`](packages/contents/recipes/gitignore-exists) | Repository has a .gitignore | low | contents | — | any | yes | stable |
+| [`no-large-files`](packages/contents/recipes/no-large-files) | Repository contains no large files | low | contents | — | any | — | stable |
 
 ## docs
 
 [`@lanterna-rubra/recipes-docs`](packages/docs) — The documents a repository keeps for the people who use it and contribute to it.
 
-| Recipe | What must be true | Severity | Category | Tags | Fix | Maturity |
-|---|---|---|---|---|---|---|
-| [`changelog-exists`](packages/docs/recipes/changelog-exists) | Repository has a changelog | low | documentation | — | yes | stable |
-| [`code-of-conduct-exists`](packages/docs/recipes/code-of-conduct-exists) | Repository has a code of conduct | low | documentation | community | yes | stable |
-| [`contributing-exists`](packages/docs/recipes/contributing-exists) | Repository has a contributing guide | low | documentation | community | yes | stable |
-| [`issue-templates-exist`](packages/docs/recipes/issue-templates-exist) | Issues start from templates | low | documentation | community | yes | stable |
-| [`license-exists`](packages/docs/recipes/license-exists) | Repository has a license | medium | legal | community | yes | stable |
-| [`pull-request-template-exists`](packages/docs/recipes/pull-request-template-exists) | Pull requests start from a template | low | documentation | community | yes | stable |
-| [`readme-exists`](packages/docs/recipes/readme-exists) | Repository has a README | medium | documentation | community | yes | stable |
-| [`security-policy-exists`](packages/docs/recipes/security-policy-exists) | Repository has a security policy | medium | security | community | yes | stable |
+| Recipe | What must be true | Severity | Category | Tags | Providers | Fix | Maturity |
+|---|---|---|---|---|---|---|---|
+| [`changelog-exists`](packages/docs/recipes/changelog-exists) | Repository has a changelog | low | documentation | — | any | yes | stable |
+| [`code-of-conduct-exists`](packages/docs/recipes/code-of-conduct-exists) | Repository has a code of conduct | low | documentation | community | any | yes | stable |
+| [`contributing-exists`](packages/docs/recipes/contributing-exists) | Repository has a contributing guide | low | documentation | community | any | yes | stable |
+| [`issue-templates-exist`](packages/docs/recipes/issue-templates-exist) | Issues start from templates | low | documentation | community | GitHub | yes | stable |
+| [`license-exists`](packages/docs/recipes/license-exists) | Repository has a license | medium | legal | community | any | yes | stable |
+| [`pull-request-template-exists`](packages/docs/recipes/pull-request-template-exists) | Pull requests start from a template | low | documentation | community | any | yes | stable |
+| [`readme-exists`](packages/docs/recipes/readme-exists) | Repository has a README | medium | documentation | community | any | yes | stable |
+| [`security-policy-exists`](packages/docs/recipes/security-policy-exists) | Repository has a security policy | medium | security | community | any | yes | stable |
 
 ## monorepo
 
 [`@lanterna-rubra/recipes-monorepo`](packages/monorepo) — Repositories that hold several packages.
 
-| Recipe | What must be true | Severity | Category | Tags | Fix | Maturity |
-|---|---|---|---|---|---|---|
-| [`detected`](packages/monorepo/recipes/detected) | Repository is a monorepo | low | detection | detection, monorepo | — | stable |
+| Recipe | What must be true | Severity | Category | Tags | Providers | Fix | Maturity |
+|---|---|---|---|---|---|---|---|
+| [`detected`](packages/monorepo/recipes/detected) | Repository is a monorepo | low | detection | detection, monorepo | any | — | stable |
 
 ## ownership
 
 [`@lanterna-rubra/recipes-ownership`](packages/ownership) — Who owns the code of a repository.
 
-| Recipe | What must be true | Severity | Category | Tags | Fix | Maturity |
-|---|---|---|---|---|---|---|
-| [`codeowners-exists`](packages/ownership/recipes/codeowners-exists) | Repository has a CODEOWNERS file | high | ownership | — | — | stable |
-| [`codeowners-owners-exist`](packages/ownership/recipes/codeowners-owners-exist) | Everyone in CODEOWNERS is a current member of the organization | high | ownership | — | yes | stable |
-| [`codeowners-syntax-valid`](packages/ownership/recipes/codeowners-syntax-valid) | CODEOWNERS file is well-formed | medium | ownership | — | — | stable |
+| Recipe | What must be true | Severity | Category | Tags | Providers | Fix | Maturity |
+|---|---|---|---|---|---|---|---|
+| [`codeowners-exists`](packages/ownership/recipes/codeowners-exists) | Repository has a CODEOWNERS file | high | ownership | — | GitHub | — | stable |
+| [`codeowners-owners-exist`](packages/ownership/recipes/codeowners-owners-exist) | Everyone in CODEOWNERS is a current member of the organization | high | ownership | — | GitHub | yes | stable |
+| [`codeowners-syntax-valid`](packages/ownership/recipes/codeowners-syntax-valid) | CODEOWNERS file is well-formed | medium | ownership | — | GitHub | — | stable |
 
 ## settings
 
 [`@lanterna-rubra/recipes-settings`](packages/settings) — How a repository is configured on its platform.
 
-| Recipe | What must be true | Severity | Category | Tags | Fix | Maturity |
-|---|---|---|---|---|---|---|
-| [`default-branch-name`](packages/settings/recipes/default-branch-name) | Default branch has the expected name | low | conventions | — | — | stable |
-| [`default-branch-protected`](packages/settings/recipes/default-branch-protected) | Default branch is protected | high | branch-protection | — | — | stable |
-| [`default-branch-requires-review`](packages/settings/recipes/default-branch-requires-review) | Changes to the default branch require review | high | branch-protection | — | — | stable |
-| [`has-description`](packages/settings/recipes/has-description) | Repository has a description | low | documentation | — | — | stable |
-| [`recently-active`](packages/settings/recipes/recently-active) | Repository has recent activity | low | lifecycle | — | — | stable |
+| Recipe | What must be true | Severity | Category | Tags | Providers | Fix | Maturity |
+|---|---|---|---|---|---|---|---|
+| [`default-branch-name`](packages/settings/recipes/default-branch-name) | Default branch has the expected name | low | conventions | — | any | — | stable |
+| [`default-branch-protected`](packages/settings/recipes/default-branch-protected) | Default branch is protected | high | branch-protection | — | any | — | stable |
+| [`default-branch-requires-review`](packages/settings/recipes/default-branch-requires-review) | Changes to the default branch require review | high | branch-protection | — | any | — | stable |
+| [`has-description`](packages/settings/recipes/has-description) | Repository has a description | low | documentation | — | GitHub | — | stable |
+| [`recently-active`](packages/settings/recipes/recently-active) | Repository has recent activity | low | lifecycle | — | GitHub | — | stable |
