@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/lanterna-rubra/recipes/compare/recipes-ownership-v0.3.1...recipes-ownership-v0.3.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* packages work with 0.9 of the tools ([#18](https://github.com/lanterna-rubra/recipes/issues/18)) ([d11f8ce](https://github.com/lanterna-rubra/recipes/commit/d11f8ced89b13a87a5b1b5fc7c5deea2bee17e79))
+
 ## [0.3.1](https://github.com/lanterna-rubra/recipes/compare/recipes-ownership-v0.3.0...recipes-ownership-v0.3.1) (2026-12-22)
 
 
