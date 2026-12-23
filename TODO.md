@@ -18,7 +18,7 @@ the engine lacks → `github-actions`, where the standards matter most → `node
 - [x] **Release 0.4.0 of the tools.** `@lanterna-rubra/cli` 0.4.0 is a dev dependency here, and
       `bun run library` uses it. Its `lr validate` fails on a package without `templates/`,
       which is why `packages/monorepo/templates/` holds a `.gitkeep`.
-- [x] **The SDK range.** Packages here ask for `@lanterna-rubra/sdk` `>=0.5.0 <0.9.0`. 0.4
+- [x] **The SDK range.** Packages here ask for `@lanterna-rubra/sdk` `>=0.5.0 <0.10.0`. 0.4
       had recipes of its own, and refuses a package that uses one of their ids —
       `readme-exists`, `codeowners-exists` — which several ids here are since they lost their
       subject. The engine refuses a package whose range leaves its own version out: the upper

@@ -12,57 +12,57 @@
     },
     "packages/contents": {
       "name": "@lanterna-rubra/recipes-contents",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "devDependencies": {
         "@lanterna-rubra/sdk": "^0.5.0",
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": ">=0.5.0 <0.9.0",
+        "@lanterna-rubra/sdk": ">=0.5.0 <0.10.0",
       },
     },
     "packages/docs": {
       "name": "@lanterna-rubra/recipes-docs",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "devDependencies": {
         "@lanterna-rubra/sdk": "^0.5.0",
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": ">=0.5.0 <0.9.0",
+        "@lanterna-rubra/sdk": ">=0.5.0 <0.10.0",
       },
     },
     "packages/monorepo": {
       "name": "@lanterna-rubra/recipes-monorepo",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "devDependencies": {
         "@lanterna-rubra/sdk": "^0.5.0",
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": ">=0.5.0 <0.9.0",
+        "@lanterna-rubra/sdk": ">=0.5.0 <0.10.0",
       },
     },
     "packages/ownership": {
       "name": "@lanterna-rubra/recipes-ownership",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "devDependencies": {
         "@lanterna-rubra/sdk": "^0.5.0",
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": ">=0.5.0 <0.9.0",
+        "@lanterna-rubra/sdk": ">=0.5.0 <0.10.0",
       },
     },
     "packages/settings": {
       "name": "@lanterna-rubra/recipes-settings",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "devDependencies": {
         "@lanterna-rubra/sdk": "^0.5.0",
         "@types/bun": "latest",
       },
       "peerDependencies": {
-        "@lanterna-rubra/sdk": ">=0.5.0 <0.9.0",
+        "@lanterna-rubra/sdk": ">=0.5.0 <0.10.0",
       },
     },
   },
